@@ -1,0 +1,153 @@
+{
+  "study_id": "solid_waste_evidence_readiness_and_decision_robustness_v3",
+  "version": "3.0.0",
+  "designed_at": "2026-07-16",
+  "status": "primary_paper_redesign_frozen_before_common_contract_implementation",
+  "supersedes_as_primary": "solid_waste_open_world_literature_to_models_v2",
+  "retains_prior_results_without_reinterpretation": true,
+  "primary_article_type": "environmental_meta_research_with_an_auditable_agent_as_measurement_instrument",
+  "provisional_title": "Data sufficiency and decision robustness in solid-waste valorization studies assessed with an auditable language-model agent",
+  "primary_scientific_question": "Across heterogeneous solid-waste valorization studies, which reported quantitative claims contain enough evidence for computational reconstruction, and which engineering or environmental conclusions remain stable after harmonized stress testing?",
+  "agent_role": "scale_evidence_linked_claim_reconstruction_and_selective_rejection",
+  "agent_is_not_the_primary_scientific_finding": true,
+  "primary_outputs": [
+    "cross_process_evidence_sufficiency_landscape",
+    "distribution_of_reporting_barriers",
+    "reconstructed_reported_outcomes",
+    "decision_robustness_and_ranking_flip_analysis",
+    "selective_agent_validation"
+  ],
+  "claims_not_allowed": [
+    "agent_handles_any_solid_waste_paper",
+    "universal_process_ontology",
+    "fully_automated_lca",
+    "all_process_specific_fields_are_correct",
+    "cross_process_prediction_from_one_shared_model",
+    "agent_accuracy_without_independent_reference",
+    "human_efficiency_gain_without_a_controlled_study"
+  ],
+  "scope_is_defined_by": {
+    "common_object": "quantitative_or_comparative_claim_with_source_evidence",
+    "not_by": "a_closed_list_of_process_specific_fields",
+    "eligible_process_families": [
+      "waste_derived_cementitious_materials",
+      "thermochemical_conversion",
+      "metal_leaching_and_recovery",
+      "battery_or_e_waste_recovery",
+      "polymer_or_textile_recycling",
+      "separation_and_treatment_materials"
+    ],
+    "scope_limit": "Only claims with an explicit numerical outcome, curve, optimum, comparison or ranking are evaluated."
+  },
+  "common_contract_path": "configs/evidence_readiness_contract_v1.json",
+  "validation_protocol_path": "configs/non_predictive_validation_protocol_v1.json",
+  "downstream_predictive_model_required": false,
+  "study_stages": {
+    "stage_1_evidence_sufficiency_landscape": {
+      "unit": "paper_claim_pair",
+      "purpose": "Estimate how often published claims are quantitatively reported, reconstructible or ready for decision stress testing.",
+      "corpus_strategy": "approximately_300_metadata_candidates_stratified_across_process_families_then_protocol_based_fulltext_inclusion",
+      "formal_sample_size_status": "blocked_pending_fulltext_yield_and_precision_justification",
+      "outputs": [
+        "readiness_state_distribution",
+        "missing_unit_basis_condition_comparator_and_uncertainty_rates",
+        "process_family_and_publication_year_differences",
+        "abstention_and_needs_review_distribution"
+      ]
+    },
+    "stage_2_reported_result_reconstruction": {
+      "unit": "reconstructible_paper_claim_pair",
+      "purpose": "Recalculate reported outcomes, curves, optima or route rankings using source evidence, equations, tables, supplementary data or author code.",
+      "preferred_reference_sources": [
+        "publisher_supplementary_spreadsheet",
+        "author_released_dataset",
+        "author_released_code",
+        "machine_readable_table_verified_against_pdf",
+        "single_expert_verified_reported_anchor"
+      ],
+      "primary_endpoints": [
+        "executable_reconstruction_rate",
+        "reported_outcome_error",
+        "optimum_or_ranking_agreement",
+        "source_evidence_verification_rate"
+      ]
+    },
+    "stage_3_decision_robustness": {
+      "unit": "decision_stress_test_ready_claim",
+      "purpose": "Test whether a reported comparative conclusion remains unchanged under pre-registered plausible variations in background factors, missing burdens, functional basis or uncertainty.",
+      "eligible_stressors": [
+        "electricity_background",
+        "transport_distance",
+        "reagent_or_additive_burden",
+        "allocation_or_avoided_burden",
+        "functional_or_reference_basis",
+        "reported_parameter_uncertainty"
+      ],
+      "primary_endpoints": [
+        "decision_or_ranking_preservation",
+        "ranking_flip_rate",
+        "dominant_fragility_source",
+        "indeterminate_due_to_missing_evidence_rate"
+      ],
+      "background_factor_role": "Use the existing ecoinvent 3.10 Excel resolver only where an exact or explicitly qualified mapping is available."
+    },
+    "stage_4_agent_validation": {
+      "unit": "stratified_paper_claim_subset",
+      "purpose": "Evaluate whether the Agent can support the field audit without unsafe acceptance.",
+      "baselines": [
+        "direct_llm_without_evidence_gate",
+        "keyword_or_rule_based_readiness_screen",
+        "evidence_constrained_agent"
+      ],
+      "reference_design": "single_expert_blinded_reference_on_a_stratified_subset_after_the_automated_pipeline_is_frozen",
+      "reference_scope": [
+        "readiness_state",
+        "reported_target_and_basis",
+        "source_location",
+        "decision_anchor_where_applicable"
+      ],
+      "does_not_require": "full_field_gold_for_each_process_family",
+      "primary_endpoints": [
+        "unsafe_acceptance_rate",
+        "precision_of_reconstructible_acceptance",
+        "coverage",
+        "risk_coverage_curve",
+        "evidence_location_accuracy"
+      ]
+    }
+  },
+  "role_of_existing_results": {
+    "cementitious_prediction": "negative_development_evidence_showing_that_more_machine_extracted_rows_do_not_automatically_improve_prediction",
+    "thermochemical_external_challenge_v2": "frozen_negative_pilot_showing_that_task_specific_scalar_targets_and_page_selection_do_not_transfer_reliably",
+    "legacy_lca_cases": "development_examples_for_decision_stress_testing_not_unseen_generalization",
+    "may_be_used_as_primary_positive_validation": false
+  },
+  "implementation_guardrails": [
+    "Do not add a new process-specific main pipeline for each process family.",
+    "Represent ranges, replicates, curves and optima without forcing them into one scalar.",
+    "The LLM extracts candidate claim components; deterministic rules assign readiness state.",
+    "Process-specific variables remain evidence-linked key-value conditions and are not universal required fields.",
+    "No evaluation paper may change the common contract, evidence gate or readiness rules.",
+    "The broad corpus supports a reporting and decision-robustness study, not a universal extraction claim.",
+    "Manual reference annotation is deferred until the automated pipeline and stratified sample are frozen."
+  ],
+  "paper_structure": [
+    "Introduction: data reuse and decision comparability problem in solid-waste valorization",
+    "Results 1: cross-process corpus and quantitative evidence sufficiency",
+    "Results 2: reconstruction of reported outcomes",
+    "Results 3: decision robustness and ranking reversals under harmonized stress tests",
+    "Results 4: selective reliability of the Agent against baselines and blinded reference",
+    "Discussion: reporting implications, scope limits and use in prospective assessment",
+    "Methods: corpus, common evidence contract, Agent, deterministic gates, stress tests and statistics"
+  ],
+  "next_implementation_steps": [
+    "implement_common_claim_extraction_schema",
+    "implement_deterministic_readiness_gate",
+    "build_stratified_cross_process_candidate_manifest",
+    "run_development_only_pilot_without_formal_claims",
+    "freeze_pipeline_and_stratified_agent_validation_subset",
+    "reconstruct_reported_results_for_eligible_claims",
+    "run_decision_stress_tests",
+    "perform_single_expert_blinded_reference_last"
+  ]
+}

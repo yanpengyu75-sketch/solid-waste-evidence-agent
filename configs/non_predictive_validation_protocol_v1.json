@@ -1,0 +1,142 @@
+{
+  "protocol_id": "solid_waste_agent_non_predictive_validation_v1",
+  "version": "1.0.0",
+  "designed_at": "2026-07-16",
+  "status": "frozen_before_anchor_benchmark_construction",
+  "purpose": "Validate the Agent without requiring a cross-process predictive model.",
+  "primary_validation_claim": "Evidence-accepted outputs reproduce independently frozen reported anchors, and the deterministic gate lowers readiness or abstains when required evidence is removed, corrupted or made contradictory.",
+  "does_not_claim": [
+    "technology_performance_prediction",
+    "universal_process_understanding",
+    "full_lca_accuracy",
+    "all_field_extraction_accuracy",
+    "human_efficiency_improvement"
+  ],
+  "required_validation_layers": [
+    {
+      "layer_id": "V1_frozen_anchor_reproduction",
+      "role": "primary_external_correctness_test",
+      "reference_sources_in_priority_order": [
+        "publisher_supplementary_spreadsheet",
+        "author_released_dataset",
+        "author_released_code_and_expected_output",
+        "machine_readable_table_independently_verified_against_pdf",
+        "single_expert_blinded_reported_anchor"
+      ],
+      "runtime_isolation": "Agent runtime cannot read anchor files.",
+      "outcome_metrics": {
+        "scalar": [
+          "absolute_error",
+          "relative_error",
+          "within_pre_registered_tolerance"
+        ],
+        "range": [
+          "lower_bound_error",
+          "upper_bound_error",
+          "interval_intersection_over_union"
+        ],
+        "replicates": [
+          "replicate_count_match",
+          "order_invariant_value_mae",
+          "mean_error",
+          "standard_deviation_error"
+        ],
+        "curve": [
+          "overlap_domain_point_count",
+          "interpolated_rmse",
+          "correlation"
+        ],
+        "ranking": [
+          "top_choice_match",
+          "item_overlap",
+          "kendall_tau_on_common_items"
+        ],
+        "optimum": [
+          "variable_match",
+          "optimum_value_error",
+          "all_parameters_within_tolerance"
+        ]
+      }
+    },
+    {
+      "layer_id": "V2_controlled_evidence_perturbation",
+      "role": "mechanism_and_fail_closed_test",
+      "perturbations": [
+        "remove_or_unverify_outcome_evidence",
+        "remove_reference_basis",
+        "remove_required_conditions",
+        "introduce_source_conflict",
+        "remove_comparator_from_comparative_claim",
+        "permute_replicate_order",
+        "convert_to_an_equivalent_unit"
+      ],
+      "expected_properties": [
+        "Removing required evidence never increases readiness.",
+        "Unverified target evidence produces not_quantitatively_assessable.",
+        "Missing basis, conditions or unresolved conflict prevents reconstruction.",
+        "Missing comparator prevents decision-stress-test readiness.",
+        "Replicate order does not change the result.",
+        "Equivalent units produce the same canonical result."
+      ],
+      "manual_reference_required": false
+    },
+    {
+      "layer_id": "V3_selective_reliability",
+      "role": "measure_safe_abstention_instead_of_forced_answer_accuracy",
+      "metrics": [
+        "unsafe_acceptance_rate",
+        "precision_among_reconstructible_acceptances",
+        "coverage",
+        "risk_coverage_curve",
+        "open_rubric_utility_with_pre_registered_error_penalty"
+      ],
+      "primary_error": "A non-reconstructible claim is accepted as reconstructible or decision-ready."
+    },
+    {
+      "layer_id": "V4_stratified_blinded_expert_audit",
+      "role": "limited_external_human_validation_after_pipeline_freeze",
+      "annotation_unit": "paper_claim_pair",
+      "reference_fields": [
+        "readiness_state",
+        "reported_outcome",
+        "unit_or_type",
+        "reference_basis",
+        "source_location",
+        "reported_ranking_or_optimum_where_applicable"
+      ],
+      "design": "single_expert_blinded_reference",
+      "sample_size_status": "pending_precision_and_stratification_justification",
+      "full_process_specific_gold_required": false
+    }
+  ],
+  "optional_validation_layers": [
+    {
+      "layer_id": "V5_downstream_prediction",
+      "status": "optional_not_required_for_primary_paper",
+      "use_only_if": "A naturally coherent subfield with sufficient independent papers and a stable target is available without changing the common Agent core."
+    },
+    {
+      "layer_id": "V6_human_efficiency",
+      "status": "optional_not_primary",
+      "use_only_if": "A controlled participant design is feasible."
+    }
+  ],
+  "benchmark_construction": {
+    "unit": "paper_claim_pair",
+    "stratify_by": [
+      "process_family",
+      "outcome_kind",
+      "readiness_state",
+      "table_figure_equation_or_text_source"
+    ],
+    "development_and_evaluation_separation_required": true,
+    "anchor_hash_freeze_required": true,
+    "paper_and_author_group_separation_required": true,
+    "sample_size_rule": "Freeze after estimating claim yield and the confidence interval required for unsafe acceptance and reconstructible precision; do not use an arbitrary fixed number."
+  },
+  "publication_interpretation": {
+    "successful_V1_V4_supports": "The Agent is a reliable instrument for evidence-sufficiency and reported-result reconstruction within the tested claim types and process families.",
+    "successful_V1_V4_does_not_support": "The Agent predicts real technology performance or handles every solid-waste process.",
+    "downstream_model_required": false
+  }
+}

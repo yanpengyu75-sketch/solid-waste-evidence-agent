@@ -1,0 +1,173 @@
+{
+  "study_id": "solid_waste_open_world_literature_to_models_v2",
+  "version": "2.0.0",
+  "designed_at": "2026-07-15",
+  "status": "method_redesign_frozen_before_task_corpus_audit",
+  "primary_system_role": "task_conditioned_literature_to_executable_model_agent",
+  "primary_scientific_question": "Can an evidence-grounded Agent convert heterogeneous solid-waste literature into executable, auditable models whose reported and held-out outputs remain useful, without requiring a manually fixed schema and exhaustive field-level Gold for every process family?",
+  "primary_claim": "task_conditioned_model_construction_and_selective_data_utility_within_tested_tasks",
+  "claims_not_allowed": [
+    "universal_field_extraction_for_any_solid_waste_process",
+    "fully_automated_lca",
+    "domain_independent_numerical_correctness",
+    "cross_task_utility_from_cementitious_prediction_alone",
+    "generalization_from_component_ablation",
+    "human_efficiency_improvement_without_a_controlled_human_study"
+  ],
+  "system_inputs": {
+    "required": [
+      "paper_or_corpus",
+      "scientific_target",
+      "target_unit_or_output_type",
+      "intended_model_or_decision"
+    ],
+    "optional": [
+      "functional_unit",
+      "system_boundary",
+      "allowed_covariate_groups",
+      "minimum_evidence_requirements",
+      "domain_terminology"
+    ]
+  },
+  "system_outputs": [
+    "versioned_minimum_task_schema",
+    "evidence_linked_normalized_dataset",
+    "executable_model_or_lca_configuration",
+    "paper_level_reconstruction_report",
+    "paper_grouped_prediction_or_decision_report",
+    "coverage_abstention_and_failure_report",
+    "missing_measurement_and_review_priorities"
+  ],
+  "architecture": {
+    "reusable_core": [
+      "pdf_and_text_ingestion",
+      "page_table_figure_and_quote_provenance",
+      "unit_and_basis_normalization",
+      "process_and_material_role_graph",
+      "conflict_missingness_and_abstention",
+      "executable_tool_calls",
+      "gold_runtime_isolation"
+    ],
+    "task_compiler": {
+      "purpose": "derive the minimum schema needed for the declared modelling question",
+      "may_use": [
+        "task_description",
+        "development_corpus",
+        "domain_ontology_or_user_terms"
+      ],
+      "must_freeze_before_evaluation": [
+        "target_definition",
+        "schema",
+        "normalization_rules",
+        "prompt_hash",
+        "model_code",
+        "acceptance_and_abstention_rules"
+      ]
+    },
+    "legacy_domain_adapters": {
+      "cementitious_materials_v1": "retained_as_development_and_downstream_demonstration",
+      "may_define_generic_scope": false,
+      "may_modify_reusable_core_from_domain_prediction_error": false
+    }
+  },
+  "research_questions": {
+    "RQ1_executable_reconstruction": {
+      "question": "Can the Agent reconstruct an executable dataset and model that reproduces outcomes explicitly reported by source papers?",
+      "primary_endpoints": [
+        "reported_numeric_outcome_reconstruction_error",
+        "reported_curve_or_summary_reconstruction_error",
+        "reported_optimum_or_route_agreement",
+        "executable_run_success_rate",
+        "source_quote_and_locator_verification_rate"
+      ],
+      "requires_exhaustive_process_field_gold": false
+    },
+    "RQ2_heldout_data_utility": {
+      "question": "Do Agent-constructed datasets improve or preserve prediction and decision performance on papers held out by paper and author group?",
+      "primary_endpoints": [
+        "paper_grouped_mae_or_task_appropriate_error",
+        "matched_size_baseline_difference",
+        "learning_curve_by_training_paper_count",
+        "route_ranking_or_hotspot_agreement_when_applicable"
+      ],
+      "requires_exhaustive_process_field_gold": false
+    },
+    "RQ3_selective_reliability": {
+      "question": "Does evidence validation and abstention reduce harmful accepted records while retaining useful coverage?",
+      "primary_endpoints": [
+        "risk_coverage_curve",
+        "unsupported_accepted_rate",
+        "model_ready_yield",
+        "error_among_accepted_records",
+        "failure_type_distribution"
+      ],
+      "requires_exhaustive_process_field_gold": false
+    },
+    "RQ4_unseen_task_transfer": {
+      "question": "After the reusable core and task compiler are frozen, can a new modelling task be configured from a target description without adding process-specific extraction code?",
+      "status": "required_for_broad_transfer_claim_but_task_not_yet_selected",
+      "claim_condition": "at_least_one_non_cementitious_task_frozen_before_agent_run_and_completed_without_core_or_process_specific_code_change",
+      "requires_exhaustive_process_field_gold": false
+    }
+  },
+  "evaluation_unit": "task_paper_pair",
+  "manual_verification": {
+    "role": "sparse_external_anchor_verification_not_exhaustive_domain_annotation",
+    "required_anchor_types": [
+      "reported_target_values_or_curves",
+      "reported_model_performance_or_summary",
+      "reported_route_optimum_or_hotspot_when_applicable",
+      "source_location_for_each_anchor"
+    ],
+    "preferred_non_manual_references": [
+      "publisher_supplementary_spreadsheet",
+      "author_released_dataset",
+      "author_released_code_and_expected_output",
+      "machine_readable_table_with_pdf_source_verification"
+    ],
+    "full_field_gold_for_every_process_family": false,
+    "single_expert_status": "allowed_and_reported_as_a_limitation",
+    "human_efficiency_study": "optional_not_primary"
+  },
+  "baselines": [
+    "direct_llm_to_table",
+    "fixed_schema_agent_v1",
+    "task_conditioned_agent_v2",
+    "publisher_or_author_structured_data_upper_bound_when_available"
+  ],
+  "task_selection": {
+    "status": "pending_frozen_corpus_availability_audit",
+    "minimum_required_properties": [
+      "repeated_numerical_target_across_multiple_independent_papers",
+      "paper_level_group_split_is_feasible",
+      "at_least_one_external_reported_outcome_per_evaluation_paper",
+      "target_not_recoverable_from_title_or_abstract_alone",
+      "source_documents_and_outputs_can_be_hash_frozen"
+    ],
+    "candidate_task_families_not_yet_frozen": [
+      "waste_derived_binder_strength",
+      "metal_leaching_or_recovery_yield",
+      "thermochemical_product_yield",
+      "route_level_lca_or_techno_environmental_ranking"
+    ],
+    "selection_rule": "choose tasks by corpus availability and external validation strength, not by ease of adapting the current cementitious code"
+  },
+  "transfer_protocol": {
+    "development_tasks_may_change_task_compiler": true,
+    "evaluation_task_may_change_task_compiler": false,
+    "evaluation_task_may_add_process_specific_code": false,
+    "evaluation_task_may_supply_target_description_and_domain_terms": true,
+    "all_papers_from_one_source_remain_in_one_split": true,
+    "author_group_leakage_forbidden": true,
+    "formal_outputs_must_not_read_anchor_or_gold_files": true
+  },
+  "legacy_evidence": {
+    "cementitious_candidate_papers": 411,
+    "cementitious_model_ready_papers": 50,
+    "cementitious_model_ready_records": 172,
+    "cementitious_machine_only_learning_curve_status": "negative_no_stable_gain_over_median_baseline",
+    "formal_generic_candidate_papers": 6,
+    "formal_generic_result_status": "all_needs_review_without_human_anchor_scoring",
+    "interpretation": "pilot evidence that fixed-schema accumulation does not by itself establish broad utility"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "freeze_id": "decision_preservation_retrieval_reserve_v1",
+  "designed_at": "2026-07-20",
+  "status": "frozen_after_wave1_access_shortfall_before_reserve_retrieval",
+  "parent_protocol": "configs/decision_preservation_validation_v1.json",
+  "source_candidate_manifest": "data/corpus/discovery/evidence_readiness_v3/candidate_manifest.csv",
+  "wave1_candidate_manifest": "data/corpus/decision_preservation_v1/candidate_manifest.csv",
+  "wave1_retrieval_audit": "results/decision_preservation_v1/retrieval_audit.json",
+  "reserve_manifest": "data/corpus/decision_preservation_v1/retrieval_reserve_v1.csv",
+  "reserve_freeze_audit": "results/decision_preservation_v1/retrieval_reserve_freeze_audit.json",
+  "selection_seed": "decision-preservation-independent-reserve-v1",
+  "selection_rule": "Include every still-eligible candidate not present in wave 1, then order deterministically by process family, decision-title score, publication year and a seeded hash. No paper content or Agent output is used.",
+  "reason_for_reserve": "Wave 1 produced 11 byte-verified PDFs from 60 access attempts. Retrieval success is an access outcome, not a scientific result; the complete remaining eligible frame is therefore frozen before any reserve retrieval.",
+  "used_for_tuning": false,
+  "eligible_for_agent_input": false,
+  "claim_boundary": "This reserve repairs access yield only. It does not alter the Agent, evaluator, decision definition or scientific eligibility rule and is not an empirical performance result."
+}

@@ -1,0 +1,106 @@
+{
+  "study_id": "solid_waste_literature_to_model_v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-07-14",
+  "primary_domain": "waste-derived cementitious materials and concrete",
+  "discovery_candidate_pool_target": 300,
+  "formal_sample_size": {
+    "status": "blocked_pending_sample_size_justification",
+    "minimum_publication_eligible_papers": null,
+    "minimum_gold_papers": null,
+    "formal_threshold_must_be_based_on": [
+      "protocol_based_formal_inclusion_yield",
+      "paper_grouped_prediction_learning_stability_or_power",
+      "gold_metric_precision_or_confidence_interval"
+    ],
+    "candidate_pool_size_is_not_a_formal_inclusion_requirement": true
+  },
+  "human_annotation_plan": {
+    "current_design": "single_expert_blinded_reference_and_gold",
+    "primary_annotator_count": 1,
+    "second_qualified_annotator_status": "not_confirmed",
+    "overlap_status": "not_frozen_pending_precision_and_human_availability",
+    "overlap_fraction": null,
+    "overlap_seed": null,
+    "agreement_claim_allowed": false,
+    "adjudication_claim_allowed": false,
+    "optional_future_overlap_requires": [
+      "confirmed_qualified_second_annotator",
+      "recorded_annotator_qualifications",
+      "pre_frozen_overlap_fraction_and_seed",
+      "predefined_disagreement_resolution"
+    ]
+  },
+  "primary_prediction_target": "compressive_strength_28d_mpa",
+  "secondary_application": "strength-constrained cradle-to-gate GWP screening",
+  "human_efficiency_claim": "descriptive_only",
+  "screening_classifier_comparison": {
+    "role": "optional_supplementary",
+    "status": "deferred_optional_no_claim",
+    "blocks_primary_study": false,
+    "may_support_rq1_rq2_or_rq3": false
+  },
+  "study_track": "downstream_prediction",
+  "claim_scope": {
+    "supported": [
+      "cementitious_downstream_utility"
+    ],
+    "not_supported": [
+      "generic_extraction_transfer",
+      "cross_domain_predictive_utility",
+      "cross_task_downstream_utility"
+    ]
+  },
+  "multi_algorithm_evaluation": {
+    "purpose": "algorithm_choice_robustness_within_cementitious_domain",
+    "does_not_establish": [
+      "cross_domain_predictive_utility",
+      "cross_task_downstream_utility",
+      "generic_agent_scope"
+    ]
+  },
+  "agent_generality": {
+    "core_scope": "evidence-constrained process and performance extraction across solid-waste papers",
+    "primary_benchmark_role": "domain-specific downstream validation rather than definition of the Agent scope",
+    "domain_adapter": "cementitious_materials_v1",
+    "core_change_requires_transfer_regression": true,
+    "sealed_test_must_not_drive_agent_changes": true,
+    "minimum_transfer_process_families": 3
+  },
+  "paper_manifest": "data/corpus/development_seed_manifest.csv",
+  "allowed_splits": ["train", "validation", "sealed_test", "unassigned"],
+  "publication_eligible_status": "publication_eligible",
+  "planned_split_counts": {},
+  "extraction_methods": ["direct_llm", "schema_only_llm", "full_agent"],
+  "primary_extraction_endpoints": [
+    "field_precision_recall_f1",
+    "unit_normalized_numeric_accuracy",
+    "numeric_absolute_and_relative_error",
+    "unit_accuracy",
+    "evidence_location_accuracy",
+    "unsupported_value_rate",
+    "abstention_precision_and_coverage"
+  ],
+  "downstream_training_conditions": [
+    "manual_gold_only",
+    "direct_llm_raw",
+    "full_agent_raw",
+    "full_agent_validated"
+  ],
+  "downstream_primary_metrics": ["mae_mpa", "rmse_mpa"],
+  "downstream_secondary_metrics": [
+    "r2",
+    "strength_qualified_gwp_selection_accuracy"
+  ],
+  "split_policy": {
+    "unit": "paper",
+    "keep_all_records_from_paper_together": true,
+    "prevent_author_group_leakage": true,
+    "random_row_split_forbidden": true
+  },
+  "gold_isolation": {
+    "agent_runtime_must_not_read_gold": true,
+    "gold_root": "data/corpus/gold",
+    "forbidden_source_path_tokens": ["/gold/", "gold.json", "_gold."]
+  }
+}

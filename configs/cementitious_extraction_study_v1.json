@@ -1,0 +1,46 @@
+{
+  "study_id": "cementitious_materials_extraction_v1",
+  "version": "1.2.0",
+  "frozen_at": "2026-07-14",
+  "adapter": "cementitious_materials_v1",
+  "track": "downstream_prediction_only",
+  "methods": [
+    "direct_llm",
+    "schema_only_llm",
+    "full_agent"
+  ],
+  "development_manifest": "data/corpus/discovery/cementitious_v1/cementitious_extraction_development_manifest.csv",
+  "formal_candidate_manifest": "data/corpus/discovery/cementitious_v1/formal_cementitious_candidate_manifest.csv",
+  "formal_candidate_role": "machine_extracted_not_human_screened",
+  "formal_candidates_may_modify_adapter": false,
+  "formal_candidates_may_support_claim_before_gold": false,
+  "formal_learning_curve_config": "configs/cementitious_learning_curve_v1.json",
+  "screening_validation_reuse_forbidden": true,
+  "screening_development_reuse_forbidden": true,
+  "sealed_test_may_drive_changes": false,
+  "gold_runtime_access_forbidden": true,
+  "target_definition": {
+    "name": "compressive_strength_28d_mpa",
+    "exact_age_days": 28,
+    "interpolated_or_relabelled_age_forbidden": true
+  },
+  "mixture_representation": {
+    "version": "v2",
+    "accepted_bases": [
+      "kg_m3",
+      "batch_mass",
+      "complete_reported_mass_percent"
+    ],
+    "mass_fraction_features_generated": true,
+    "partial_replacement_percentage_alone_is_model_ready": false
+  },
+  "model_ready_requirements": [
+    "verified_28d_strength",
+    "internally_consistent_kg_m3_batch_mass_or_complete_mass_percent_basis",
+    "at_least_one_binder_component",
+    "water_component_or_reported_water_or_liquid_binder_ratio",
+    "paper_id",
+    "record_id"
+  ],
+  "claim_boundary": "cementitious_downstream_utility_only"
+}

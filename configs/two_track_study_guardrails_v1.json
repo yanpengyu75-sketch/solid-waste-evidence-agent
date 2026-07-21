@@ -1,0 +1,140 @@
+{
+  "guardrail_id": "generic_extraction_plus_downstream_prediction_v1",
+  "version": "1.1.0",
+  "frozen_at": "2026-07-14",
+  "research_questions": {
+    "RQ1_structured_extraction_transfer": {
+      "evidence": "frozen_cross_process_extraction_benchmark",
+      "claim_scope": "structured_extraction_transfer",
+      "current_status": "planned_not_completed",
+      "currently_supported": false,
+      "claim_condition": "successful_frozen_cross_process_benchmark",
+      "does_not_establish": [
+        "component_causality",
+        "cementitious_downstream_utility",
+        "cross_task_downstream_utility"
+      ]
+    },
+    "RQ2_component_contribution": {
+      "evidence": "generic_module_ablation_on_cross_process_benchmark",
+      "claim_scope": "component_contribution_only",
+      "current_status": "planned_not_completed",
+      "currently_supported": false,
+      "claim_condition": "successful_generic_module_ablation",
+      "does_not_establish": [
+        "unseen_generalization",
+        "cross_domain_predictive_utility",
+        "cross_task_downstream_utility"
+      ]
+    },
+    "RQ3_cementitious_downstream_utility": {
+      "evidence": "paper_grouped_28d_compressive_strength_prediction",
+      "claim_scope": "cementitious_downstream_utility_only",
+      "current_status": "planned_not_completed",
+      "currently_supported": false,
+      "claim_condition": "successful_paper_grouped_cementitious_prediction",
+      "does_not_establish": [
+        "generic_extraction_transfer",
+        "cross_domain_predictive_utility",
+        "cross_task_downstream_utility"
+      ]
+    },
+    "RQ4_cross_task_downstream_utility": {
+      "evidence": "second_non_cementitious_downstream_task",
+      "claim_scope": "cross_task_downstream_utility",
+      "current_status": "not_established",
+      "currently_supported": false,
+      "claim_condition": "successful_frozen_second_non_cementitious_task",
+      "does_not_establish": []
+    }
+  },
+  "publication_claim_plan": {
+    "required_research_questions": [
+      "RQ1_structured_extraction_transfer",
+      "RQ2_component_contribution",
+      "RQ3_cementitious_downstream_utility"
+    ],
+    "optional_research_questions": [
+      "RQ4_cross_task_downstream_utility"
+    ],
+    "optional_questions_may_remain_not_established": true
+  },
+  "generic_track": {
+    "manifest": "data/corpus/generic_extraction_benchmark_manifest.csv",
+    "representation": "unit_operation_graph",
+    "minimum_process_families": 3,
+    "universal_required_fields": [
+      "source_id",
+      "field_status",
+      "evidence_locator",
+      "evidence_quote",
+      "value",
+      "unit",
+      "basis"
+    ],
+    "forbidden_domain_required_fields": [
+      "compressive_strength_28d_mpa",
+      "cement_kg_m3",
+      "water_binder_ratio",
+      "slump_mm"
+    ],
+    "historical_challenges_are_unseen_evidence": false,
+    "unseen_generalization_status": "not_established"
+  },
+  "formal_generic_evaluation": {
+    "manifest": "data/corpus/formal_generic_evaluation_candidate_manifest.csv",
+    "status": "frozen_before_agent_run_pending_human_gold",
+    "role": "rq1_candidate_benchmark",
+    "minimum_process_families": 5,
+    "may_run_agent_before_human_gold": true,
+    "may_modify_generic_core": false,
+    "human_gold_must_be_blinded_to_agent_output": true,
+    "may_support_claim_before_human_scoring": false,
+    "formal_sample_size_status": "pending_precision_justification"
+  },
+  "downstream_track": {
+    "config": "configs/literature_to_model_study_v1.json",
+    "manifest": "data/corpus/development_seed_manifest.csv",
+    "adapter": "cementitious_materials_v1",
+    "adapter_config": "configs/cementitious_extraction_study_v1.json",
+    "adapter_development_manifest": "data/corpus/discovery/cementitious_v1/cementitious_extraction_development_manifest.csv",
+    "formal_candidate_manifest": "data/corpus/discovery/cementitious_v1/formal_cementitious_candidate_manifest.csv",
+    "formal_candidate_status": "frozen_machine_extraction_candidates_pending_human_gold",
+    "formal_candidates_may_modify_adapter": false,
+    "formal_candidates_may_support_claim_before_gold": false,
+    "formal_learning_curve_config": "configs/cementitious_learning_curve_v1.json",
+    "prediction_target": "compressive_strength_28d_mpa",
+    "may_modify_generic_core_from_prediction_error": false
+  },
+  "secondary_downstream_task": {
+    "status": "candidate_not_frozen",
+    "selected_task": null,
+    "formal_experiment": false,
+    "corpus_availability_assessment": "not_completed",
+    "power_or_stability_assessment": "not_completed",
+    "required_before_freeze": [
+      "corpus_availability_assessment_completed",
+      "target_and_field_definition_completed",
+      "paper_grouped_split_feasibility_completed",
+      "power_or_learning_stability_assessment_completed"
+    ]
+  },
+  "generic_ablation_config": "configs/generic_ablation_study_v1.json",
+  "fulltext_screening_stage": {
+    "config": "configs/fulltext_screening_study_v1.json",
+    "role": "candidate_prioritization_only",
+    "validation_role": "optional_supplementary",
+    "blocks_primary_study": false,
+    "may_count_as_rq1": false,
+    "may_create_gold": false,
+    "may_enter_sealed_test": false,
+    "validation_role_exclusive": true,
+    "validation_may_design_adapter": false
+  },
+  "change_log": "data/corpus/study_change_log.csv",
+  "allowed_change_scopes": [
+    "generic_core",
+    "downstream_adapter",
+    "evaluation_only"
+  ]
+}

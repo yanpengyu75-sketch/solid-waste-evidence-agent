@@ -1,0 +1,24 @@
+{
+  "task_id": "thermochemical_product_yield_v1",
+  "version": "1.0.0",
+  "title": "Thermochemical product yield from solid-waste conversion",
+  "question": "Which reported feedstock and operating variables support paper-grouped prediction of product yield from solid-waste pyrolysis or thermal conversion?",
+  "target": {
+    "name": "product yield",
+    "unit": "fraction",
+    "output_type": "continuous",
+    "direction": "higher_is_better"
+  },
+  "model_type": "tabular_prediction",
+  "functional_unit": null,
+  "domain_terms": [
+    "pyrolysis",
+    "thermal conversion",
+    "thermochemical conversion"
+  ],
+  "constraints": [
+    "product phase must be explicitly identified",
+    "temperature and residence-time bases must be retained"
+  ],
+  "source_policy": "paper_pdf_plus_supplement"
+}

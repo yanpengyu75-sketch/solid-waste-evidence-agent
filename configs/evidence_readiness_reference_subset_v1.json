@@ -1,0 +1,56 @@
+{
+  "selection_id": "evidence_readiness_reference_subset_v1",
+  "frozen_at": "2026-07-20",
+  "evaluation_design": "post_checkpoint_exploratory_fixed_subset",
+  "packet_population_count": 33,
+  "selected_reference_count": 20,
+  "selected_paper_ids": [
+    "separation_and_treatment_materials__0257",
+    "thermochemical_conversion__0075",
+    "waste_derived_cementitious_materials__0026",
+    "polymer_or_textile_recycling__0216",
+    "separation_and_treatment_materials__0286",
+    "metal_leaching_and_recovery__0107",
+    "polymer_or_textile_recycling__0245",
+    "polymer_or_textile_recycling__0214",
+    "waste_derived_cementitious_materials__0047",
+    "battery_or_e_waste_recovery__0200",
+    "metal_leaching_and_recovery__0137",
+    "metal_leaching_and_recovery__0149",
+    "polymer_or_textile_recycling__0207",
+    "separation_and_treatment_materials__0269",
+    "metal_leaching_and_recovery__0148",
+    "thermochemical_conversion__0060",
+    "battery_or_e_waste_recovery__0174",
+    "separation_and_treatment_materials__0297",
+    "polymer_or_textile_recycling__0225",
+    "metal_leaching_and_recovery__0133"
+  ],
+  "reserve_reference_count": 13,
+  "reserve_paper_ids": [
+    "thermochemical_conversion__0084",
+    "polymer_or_textile_recycling__0234",
+    "metal_leaching_and_recovery__0121",
+    "separation_and_treatment_materials__0285",
+    "thermochemical_conversion__0092",
+    "metal_leaching_and_recovery__0147",
+    "separation_and_treatment_materials__0271",
+    "waste_derived_cementitious_materials__0048",
+    "metal_leaching_and_recovery__0129",
+    "thermochemical_conversion__0065",
+    "metal_leaching_and_recovery__0109",
+    "thermochemical_conversion__0072",
+    "waste_derived_cementitious_materials__0014"
+  ],
+  "selection_basis": "The single expert stopped after completing 20 workbook rows. The subset was frozen after results from the first 10 completed rows had already been inspected, so it is an exploratory post-checkpoint evaluation rather than a prospectively powered confirmatory test.",
+  "allowed_claim_scope": [
+    "descriptive_accuracy_on_the_fixed_20_paper_subset",
+    "descriptive_error_acceptance_on_the_fixed_20_paper_subset",
+    "descriptive_selective_risk_when_estimable"
+  ],
+  "blocked_claim_scope": [
+    "confirmatory_superiority_over_direct_llm",
+    "confirmatory_superiority_over_keyword_rules",
+    "universal_solid_waste_generalization"
+  ]
+}

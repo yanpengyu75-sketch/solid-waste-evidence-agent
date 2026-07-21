@@ -1,0 +1,16 @@
+{
+  "protocol_id": "decision_question_twentieth_candidate_v1",
+  "designed_at": "2026-07-20",
+  "status": "frozen_candidate_before_constructor_call",
+  "source_queue": "data/corpus/decision_preservation_v1/decision_question_twentieth_candidate_v1.csv",
+  "packet_root": "results/decision_preservation_v1/decision_question_packets_twentieth_candidate_v1",
+  "audit_path": "results/decision_preservation_v1/decision_question_twentieth_candidate_audit_v1.json",
+  "inherited_constructor_config": "configs/decision_question_construction_v1.json",
+  "inherited_code_freeze_audit": "results/decision_preservation_v1/decision_question_code_freeze_audit.json",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 360,
+  "max_retries": 1,
+  "max_source_chars": 60000,
+  "claim_boundary": "This is a predeclared twentieth-item recovery candidate evaluated with the unchanged frozen decision-question constructor and validator. It is machine-provisional, not Gold, and cannot establish formal accuracy or generalization."
+}

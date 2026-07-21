@@ -1,0 +1,36 @@
+{
+  "freeze_id": "evidence_readiness_formal_retrieval_v1",
+  "designed_at": "2026-07-16",
+  "source_manifest": "data/corpus/discovery/evidence_readiness_v3/candidate_manifest.csv",
+  "development_exclusion_manifests": [
+    "data/corpus/discovery/evidence_readiness_v3/retrieval_pilot_queue.csv"
+  ],
+  "target_margin_of_error": 0.08,
+  "confidence_level": 0.95,
+  "assumed_proportion": 0.5,
+  "candidate_population": 300,
+  "verified_fulltext_target": 101,
+  "primary_retrieval_attempts": 166,
+  "selection_seed": "evidence-readiness-formal-retrieval-v1",
+  "primary_family_quotas": {
+    "battery_or_e_waste_recovery": 28,
+    "metal_leaching_and_recovery": 28,
+    "polymer_or_textile_recycling": 28,
+    "separation_and_treatment_materials": 28,
+    "thermochemical_conversion": 27,
+    "waste_derived_cementitious_materials": 27
+  },
+  "selection_rules": [
+    "machine_triage_status must be include_candidate",
+    "repository_history_status must be not_found_in_repository_history",
+    "all paper_id and DOI values present in development exclusion manifests are excluded",
+    "OpenAlex oa_status must not be closed",
+    "publisher_pdf_url or oa_url must be present",
+    "selection is deterministic and balances publication years within each process family",
+    "the primary queue is frozen before retrieval and cannot be changed after observing retrieval outcomes",
+    "reserve papers are frozen before retrieval and may only be attempted in reserve_rank order if the verified-fulltext target is not reached"
+  ],
+  "used_for_tuning": false,
+  "formal_inclusion_decision_allowed_at_retrieval": false,
+  "claim_boundary": "This is a sealed cross-process retrieval frame, not a set of included papers or an Agent performance result. A paper becomes eligible for later formal execution only after byte-level PDF verification, parsing, protocol checks and the prospective question-anchor precheck."
+}

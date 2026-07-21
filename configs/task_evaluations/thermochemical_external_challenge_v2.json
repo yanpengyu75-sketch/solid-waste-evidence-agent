@@ -1,0 +1,41 @@
+{
+  "evaluation_id": "thermochemical_product_yield_external_challenge_v2",
+  "task_id": "thermochemical_product_yield_v1",
+  "frozen_at": "2026-07-15T16:25:00Z",
+  "selection_stage": "metadata_only_after_generic_unit_parser_freeze",
+  "role": "task_external_evaluation",
+  "used_for_tuning": false,
+  "allows_core_changes_after_run": false,
+  "allows_schema_changes_after_run": false,
+  "eligible_for_task_specific_external_evaluation": true,
+  "eligible_for_open_world_cross_task_claim": false,
+  "claim_scope": "thermochemical_task_transfer_and_reported_result_reproduction_only",
+  "task_spec_path": "configs/task_specs/thermochemical_product_yield_v1.json",
+  "pilot_compiled_task_path": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_development_v1/compiled_task_pilot_llm.json",
+  "development_pilot_config_path": "configs/task_pilots/thermochemical_development_v1.json",
+  "candidate_metadata_path": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_v1/candidate_metadata.csv",
+  "excluded_evaluation_manifest_paths": [
+    "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_external_challenge_v1/evaluation_manifest.csv"
+  ],
+  "output_dir": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_external_challenge_v2",
+  "selected_papers": [
+    {
+      "doi": "10.1007/s12649-016-9815-7",
+      "retrieval_url": "https://link.springer.com/content/pdf/10.1007/s12649-016-9815-7.pdf",
+      "access_classification": "openalex_open_pdf_claim_http_unverified",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.1007/s12649-018-0386-7",
+      "retrieval_url": "https://link.springer.com/content/pdf/10.1007/s12649-018-0386-7.pdf",
+      "access_classification": "openalex_open_pdf_claim_http_unverified",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.1007/s11356-022-23824-w",
+      "retrieval_url": "https://link.springer.com/content/pdf/10.1007/s11356-022-23824-w.pdf",
+      "access_classification": "openalex_open_pdf_claim_http_unverified",
+      "retrieval_status": "not_attempted"
+    }
+  ]
+}

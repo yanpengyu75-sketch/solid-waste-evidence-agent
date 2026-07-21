@@ -1,0 +1,31 @@
+{
+  "study_id": "cementitious_candidate_learning_curve_v1",
+  "version": "1.0.0",
+  "status": "frozen_before_formal_candidate_extraction",
+  "input_method": "full_agent",
+  "target": "compressive_strength_28d_mpa",
+  "grouping_unit": "paper_id",
+  "test_fraction": 0.2,
+  "repeats": 10,
+  "algorithms": [
+    "dummy_median",
+    "ridge",
+    "random_forest",
+    "extra_trees"
+  ],
+  "candidate_batching": {
+    "initial_ranked_papers": 24,
+    "additional_ranked_papers_per_batch": 12,
+    "maximum_ranked_papers": "all_frozen_candidates"
+  },
+  "minimum_curve_requirements": {
+    "model_ready_papers": 5,
+    "curve_points": 3
+  },
+  "plateau_scenarios": {
+    "consecutive_intervals": 2,
+    "mae_improvement_tolerance_mpa": [0.5, 1.0, 2.0],
+    "minimum_non_dummy_algorithms_agreeing": 2
+  },
+  "claim_boundary": "Paper-grouped cross-validation on machine-extracted candidate rows is exploratory sample-size evidence only. Formal predictive performance requires a separately frozen human-Gold test."
+}

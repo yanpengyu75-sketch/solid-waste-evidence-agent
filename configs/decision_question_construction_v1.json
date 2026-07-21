@@ -1,0 +1,29 @@
+{
+  "protocol_id": "decision_question_construction_v1",
+  "designed_at": "2026-07-20",
+  "status": "implementation_pending_code_freeze",
+  "source_queue": "data/corpus/decision_preservation_v1/decision_item_construction_queue_v1.csv",
+  "source_queue_expected_rows": 34,
+  "packet_root": "results/decision_preservation_v1/decision_question_packets",
+  "batch_audit": "results/decision_preservation_v1/decision_question_packet_batch_audit.json",
+  "code_freeze_audit": "results/decision_preservation_v1/decision_question_code_freeze_audit.json",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 360,
+  "max_retries": 1,
+  "max_source_chars": 60000,
+  "parallel_workers": 4,
+  "selection_contract": [
+    "the item must be an original result produced by the article",
+    "reviews, cited background values, methods-only settings and spectroscopy peak assignments must abstain",
+    "the question asks for a preferred route, material, condition, ranking, extremum or hotspot",
+    "the question contains no winning alternative, ranking or optimum numeric answer",
+    "every reference component is supported by one to three exact verified quotes",
+    "the machine-provisional reference is never visible to the tested Agent or baselines"
+  ],
+  "used_for_tuning": false,
+  "machine_provisional_not_gold": true,
+  "formal_accuracy_claim_allowed": false,
+  "post_run_change_rule": "After the first packet call, these 34 papers cannot be used to change the constructor, validator, Agent core, baselines or prompts. Any changed paper becomes adaptation and must be replaced.",
+  "claim_boundary": "Completed packets establish answer-hidden item construction and exact evidence support only. They remain machine-provisional and cannot establish Agent accuracy without an independent Reference."
+}

@@ -1,0 +1,104 @@
+{
+  "evaluation_id": "evidence_readiness_external_challenge_v1",
+  "designed_at": "2026-07-16",
+  "role": "frozen_external_anchor_challenge",
+  "baseline_core_commit": "4395a36591fd255f046b00e7d826cd06b791e4d7",
+  "used_for_tuning": false,
+  "eligible_for_core_or_prompt_changes_after_run": false,
+  "formal_performance_claim_allowed": false,
+  "external_anchor_reproduction_diagnostic_allowed": true,
+  "claim_boundary": "The four papers were selected only after the common claim Agent was frozen at commit 4395a36. They may evaluate frozen external anchor reproduction and fail-closed behavior, but their small purposive sample and lack of final blinded human reference do not establish overall accuracy or universal solid-waste generalization.",
+  "runtime_isolation": "Each Agent run receives only the article PDF and its output directory. Anchor, supplementary and source-data paths are never passed to the Agent runtime.",
+  "contract_path": "configs/evidence_readiness_contract_v1.json",
+  "validation_protocol_path": "configs/non_predictive_validation_protocol_v1.json",
+  "output_root": "results/claim_readiness_external_challenge_v1",
+  "anchor_root": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v1",
+  "papers": [
+    {
+      "paper_id": "10.1038_s41467-025-64197-1",
+      "doi": "10.1038/s41467-025-64197-1",
+      "title": "Sustainable recycling of polyamides via C–N bond cleavage facilitated by methyl tosylate under mild conditions",
+      "journal": "Nature Communications",
+      "publication_date": "2025-10-06",
+      "lead_author_group": "Zhang_Fudan_polyamide_recycling",
+      "process_family": "polyamide_chemical_recycling",
+      "source_path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-025-64197-1_article.pdf",
+      "source_sha256": "4c9cd6faf384e4f578e028a4b97a68a7ccde72104a999c3bef64d9ef884af3d1",
+      "supporting_files": [
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-025-64197-1_supplement_1.pdf",
+          "sha256": "b77d3f5f1f4dcad2dab715a51ed7953a9d36074a67ec9d9bad8dc1c51eaf3d2a",
+          "role": "supplementary_information_reference_only"
+        }
+      ],
+      "anchor_path": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v1/10.1038_s41467-025-64197-1.json"
+    },
+    {
+      "paper_id": "10.1038_s41467-026-70412-4",
+      "doi": "10.1038/s41467-026-70412-4",
+      "title": "Carbonylolysis of waste polyesters into high-value organic acids",
+      "journal": "Nature Communications",
+      "publication_date": "2026-03-10",
+      "lead_author_group": "Liu_polyester_carbonylolysis",
+      "process_family": "polyester_chemical_upcycling",
+      "source_path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-026-70412-4_article.pdf",
+      "source_sha256": "dd9f0b0ed8d12c83496061c3d2c1c4b24e9d38e152018316773bd87f0c22843d",
+      "supporting_files": [
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-026-70412-4_supplement_1.pdf",
+          "sha256": "63071aab856a362cc5f7dd62ef47e841bbfe8abc63252a9ba429713ee3254169",
+          "role": "supplementary_information_reference_only"
+        },
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-026-70412-4_source_data_3.xlsx",
+          "sha256": "cc60acad70fdb0d581c1080a806fee2900029c2471b2374230dee567a8bd9cf8",
+          "role": "publisher_source_data_reference_only"
+        }
+      ],
+      "anchor_path": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v1/10.1038_s41467-026-70412-4.json"
+    },
+    {
+      "paper_id": "10.1038_s41467-026-72839-1",
+      "doi": "10.1038/s41467-026-72839-1",
+      "title": "Effective recycling of spent lithium-ion batteries via radiolytic radical reactions",
+      "journal": "Nature Communications",
+      "publication_date": "2026-05-07",
+      "lead_author_group": "Li_radiolytic_battery_recycling",
+      "process_family": "spent_lithium_ion_battery_recycling",
+      "source_path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-026-72839-1_article.pdf",
+      "source_sha256": "3235e2463035c12f66f0da9180355af7d392e0f62d652e8c7a30d59e646ccab3",
+      "supporting_files": [
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s41467-026-72839-1_supplement_1.pdf",
+          "sha256": "88db8bab064d006ad347558d6520905e90bfaed2b1cb042d01541b6f3b8588e4",
+          "role": "supplementary_information_reference_only"
+        }
+      ],
+      "anchor_path": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v1/10.1038_s41467-026-72839-1.json"
+    },
+    {
+      "paper_id": "10.1038_s44286-025-00290-y",
+      "doi": "10.1038/s44286-025-00290-y",
+      "title": "Closed-loop recycling of polyethylene to ethylene and propylene via a kinetic decoupling–recoupling strategy",
+      "journal": "Nature Chemical Engineering",
+      "publication_date": "2025-10-14",
+      "lead_author_group": "Bi_Han_polyethylene_KDRC",
+      "process_family": "polyethylene_catalytic_recycling",
+      "source_path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s44286-025-00290-y_article.pdf",
+      "source_sha256": "6942118e86fc1d924623bb2000ea7cf673e87263a4e04b063fab8e1a3a72f0ea",
+      "supporting_files": [
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s44286-025-00290-y_supplement_1.pdf",
+          "sha256": "388c556fcca9d8bf5a1c8cadd2e033d58c2b4b7f65804163d64980f2a056887f",
+          "role": "supplementary_information_reference_only"
+        },
+        {
+          "path": "data/corpus/fulltext/evidence_readiness_external_challenge_v1/frozen_evaluation/s44286-025-00290-y_source_data_4.xlsx",
+          "sha256": "e0ab60f806f1cb32b8158d4df57675f84b5fb7a6200d0edfc4dc90924112db0b",
+          "role": "publisher_source_data_figure_2_reference_only"
+        }
+      ],
+      "anchor_path": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v1/10.1038_s44286-025-00290-y.json"
+    }
+  ]
+}

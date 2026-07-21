@@ -1,0 +1,33 @@
+{
+  "study_id": "generic_component_ablation_v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-07-14",
+  "research_question": "RQ2_component_contribution",
+  "claim_scope": "component_contribution_only",
+  "does_not_establish": [
+    "unseen_generalization",
+    "cross_domain_predictive_utility",
+    "cross_task_downstream_utility"
+  ],
+  "required_field_judgement_table": "results/formal_generic_evaluation_v1/evaluation/field_judgements.csv",
+  "variants": {
+    "schema_only": [],
+    "without_evidence_verification": [
+      "unit_valid",
+      "conflict_free"
+    ],
+    "without_unit_validation": [
+      "evidence_verified",
+      "conflict_free"
+    ],
+    "without_conflict_gate": [
+      "evidence_verified",
+      "unit_valid"
+    ],
+    "full_agent": [
+      "evidence_verified",
+      "unit_valid",
+      "conflict_free"
+    ]
+  }
+}

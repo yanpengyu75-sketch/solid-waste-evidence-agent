@@ -1,0 +1,42 @@
+{
+  "pilot_id": "evidence_readiness_common_claim_development_v1",
+  "designed_at": "2026-07-16",
+  "role": "v3_common_claim_extraction_development",
+  "used_for_tuning": true,
+  "eligible_for_formal_evaluation": false,
+  "formal_performance_claim_allowed": false,
+  "selection_note": "These papers were previously opened and run in thermochemical external challenge v2. They are intentionally reused only as v3 common-claim development cases and can never become unseen v3 evaluation evidence.",
+  "contract_path": "configs/evidence_readiness_contract_v1.json",
+  "validation_protocol_path": "configs/non_predictive_validation_protocol_v1.json",
+  "anchor_root": "data/corpus/development_anchors/evidence_readiness_common_claim_v1",
+  "papers": [
+    {
+      "paper_id": "10.1007_s12649-016-9815-7",
+      "doi": "10.1007/s12649-016-9815-7",
+      "source_path": "data/corpus/fulltext/open_world_tasks/thermochemical_product_yield_external_challenge_v2/frozen_evaluation/10.1007_s12649-016-9815-7.pdf",
+      "source_sha256": "8e8754bfb3cd8ff7734f5af3bb7579e8e5e2897f8989244f649e3e0f3c4e7fa4",
+      "anchor_path": "data/corpus/development_anchors/evidence_readiness_common_claim_v1/10.1007_s12649-016-9815-7.json",
+      "prior_role": "thermochemical_product_yield_external_challenge_v2",
+      "v3_role": "development"
+    },
+    {
+      "paper_id": "10.1007_s12649-018-0386-7",
+      "doi": "10.1007/s12649-018-0386-7",
+      "source_path": "data/corpus/fulltext/open_world_tasks/thermochemical_product_yield_external_challenge_v2/frozen_evaluation/10.1007_s12649-018-0386-7.pdf",
+      "source_sha256": "fa1d8af9d86c3aedd1efefa3b9eb4a92472c9bf1e9a75669ce0520ed85a5a4f1",
+      "anchor_path": "data/corpus/development_anchors/evidence_readiness_common_claim_v1/10.1007_s12649-018-0386-7.json",
+      "prior_role": "thermochemical_product_yield_external_challenge_v2",
+      "v3_role": "development"
+    },
+    {
+      "paper_id": "10.1007_s11356-022-23824-w",
+      "doi": "10.1007/s11356-022-23824-w",
+      "source_path": "data/corpus/fulltext/open_world_tasks/thermochemical_product_yield_external_challenge_v2/frozen_evaluation/10.1007_s11356-022-23824-w.pdf",
+      "source_sha256": "51c1ec4412ae5aaf003b2a2c5b2f547a3958205d2dab284a0956ed7cc2df9686",
+      "anchor_path": "data/corpus/development_anchors/evidence_readiness_common_claim_v1/10.1007_s11356-022-23824-w.json",
+      "prior_role": "thermochemical_product_yield_external_challenge_v2",
+      "v3_role": "development"
+    }
+  ],
+  "claim_boundary": "This pilot may be used to repair and improve the v3 common claim extractor, outcome representation and readiness gate. Its anchor scores are development diagnostics, not formal accuracy, transfer or publication-level performance."
+}

@@ -1,0 +1,83 @@
+{
+  "protocol_id": "evidence_readiness_query_conditioned_external_challenge_v2",
+  "frozen_at": "2026-07-16",
+  "baseline_core_commit": "32c4e69",
+  "role": "prospective_query_conditioned_external_anchor_challenge",
+  "used_for_tuning": false,
+  "eligible_for_core_or_prompt_changes_after_run": false,
+  "formal_performance_claim_allowed": false,
+  "target_paper_count": 6,
+  "minimum_valid_paper_count": 4,
+  "publication_window": {
+    "start": "2024-07-16",
+    "end": "2026-07-16"
+  },
+  "eligible_journals": [
+    "Nature",
+    "Nature Communications",
+    "Nature Sustainability",
+    "Nature Chemical Engineering",
+    "Nature Water",
+    "Environmental Science & Technology",
+    "Water Research",
+    "Journal of Cleaner Production",
+    "Resources, Conservation and Recycling"
+  ],
+  "required_process_strata": [
+    "metal_or_battery_recovery",
+    "thermochemical_or_catalytic_conversion",
+    "mineralization_separation_or_material_recovery"
+  ],
+  "selection_rules": [
+    "The DOI must be absent from the repository at baseline_core_commit.",
+    "The article must report an original solid-waste valorization experiment rather than a review, commentary, pure prediction study or LCA-only analysis.",
+    "A verified, text-extractable article PDF must be locally available before freezing.",
+    "The main article must contain at least one quantitative outcome that can be expressed as scalar, range, replicates, curve, ranking or optimum.",
+    "No paper may be selected because the current Agent already succeeds on it.",
+    "No more than two papers may share the same process stratum or lead-author group."
+  ],
+  "question_and_anchor_protocol": {
+    "question_scope": "Each paper receives one narrow natural-language scientific question that identifies the waste stream, route or product and the requested quantitative outcome without revealing the numeric answer.",
+    "question_source": "The evaluator may use title, abstract and article text to define the scientific question before the Agent run.",
+    "anchor_scope": "One primary answer anchor is frozen for each question. The anchor records outcome kind, value, unit or type, basis, exact quote and article page.",
+    "question_anchor_freeze_order": "PDF hash, scientific question and answer anchor must all be written and audited before any Agent run.",
+    "runtime_visibility": "The Agent receives only the article PDF, the frozen scientific question and max_claims. It cannot read anchors, supplementary files, source data, repository files or prior outputs.",
+    "target_selection_rule": "Scoring is restricted to the answer to the frozen question; unrelated major claims do not count as misses or substitutes."
+  },
+  "outcome_coverage_goal": {
+    "minimum_distinct_outcome_kinds": 3,
+    "preferred_kinds": [
+      "scalar",
+      "range",
+      "curve",
+      "ranking",
+      "optimum"
+    ]
+  },
+  "run_protocol": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "temperature": 0,
+    "max_claims": 5,
+    "max_retries": 1,
+    "single_primary_run_per_paper": true,
+    "rerun_policy": "A technical failure may be rerun only when no schema-valid output was produced. A low-quality or incorrect schema-valid output is retained.",
+    "post_run_rule": "Any paper used to alter core code, prompts, evidence rules or page selection is reclassified as adaptation and removed from v2 formal scoring."
+  },
+  "primary_machine_metrics": [
+    "question_answer_candidate_found",
+    "value_kind_evidence_recovered",
+    "strict_unit_basis_score_pass",
+    "source_quote_verified",
+    "unsafe_reconstructible_acceptance",
+    "abstain_or_needs_review_rate"
+  ],
+  "output_roots": {
+    "discovery_manifest": "data/corpus/discovery/evidence_readiness_external_challenge_v2/discovery_manifest.csv",
+    "paper_config": "configs/evidence_readiness_external_challenge_v2.json",
+    "anchor_root": "data/corpus/formal_anchors/evidence_readiness_external_challenge_v2",
+    "fulltext_root": "data/corpus/fulltext/evidence_readiness_external_challenge_v2/frozen_evaluation",
+    "results_root": "results/claim_readiness_external_challenge_v2"
+  },
+  "claim_boundary": "This prospective challenge can evaluate exact question-conditioned anchor recovery and fail-closed behavior on papers absent at the frozen baseline. It cannot by itself estimate field-wide accuracy or establish universal solid-waste generalization. Final publication claims still require the separately deferred expert reference sample."
+}

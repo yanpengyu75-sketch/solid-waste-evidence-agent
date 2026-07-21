@@ -1,0 +1,13 @@
+{
+  "run_config_id": "cementitious_adaptation_v2",
+  "version": "2.0.0",
+  "frozen_at": "2026-07-15",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 600,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "No model, prompt, schema or timeout overrides are allowed within this adaptation batch.",
+  "claim_boundary": "This batch intentionally reuses frozen-v1 failures to test repairs. It is adaptation evidence only and cannot be reported as unseen or formal predictive validation."
+}

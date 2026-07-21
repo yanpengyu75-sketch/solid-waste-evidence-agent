@@ -1,0 +1,59 @@
+{
+  "policy_id": "minimal_human_agent_evaluation_v2",
+  "designed_at": "2026-07-20",
+  "status": "frozen_automatic_first_human_audit_optional",
+  "primary_principle": "Use automatic, executable and source-grounded checks for scale; use human Reference only for a bounded factual audit or for upgrading a claim from diagnostic to accuracy.",
+  "existing_human_evidence": {
+    "reference_workbook": "outputs/formal_reference_v1/formal_single_expert_reference_working_v1.xlsx",
+    "reference_selection": "configs/evidence_readiness_reference_subset_v1.json",
+    "evaluation_output": "results/evidence_readiness_v3/single_expert_reference_audit.json",
+    "completed_reference_count": 20,
+    "role": "completed_exploratory_cross_process_factual_anchor_audit",
+    "additional_rows_required_before_writing": 0
+  },
+  "automatic_primary_evidence": [
+    "source_file_hash_and_input_freeze",
+    "schema_and_type_validation",
+    "source_quote_back_verification",
+    "page_table_or_figure_locator_verification",
+    "unit_and_basis_parsing",
+    "deterministic_abstain_and_needs_review_gates",
+    "paired_agent_direct_llm_and_keyword_rule_execution",
+    "technical_exception_and_reproducibility_audit",
+    "reported_result_reconstruction_when_source_data_are_available",
+    "decision_stress_testing_when_claims_are_executable"
+  ],
+  "decision_preservation_v2": {
+    "machine_run_config": "configs/decision_method_run_v2.json",
+    "machine_run_status": "complete",
+    "human_reference_role": "optional_claim_upgrade_only",
+    "human_reference_required_for_agent_completion": false,
+    "human_reference_required_for_writing_and_figures": false,
+    "additional_rows_required_before_writing": 0,
+    "allowed_without_new_human_reference": [
+      "coverage",
+      "abstention_and_needs_review_rate",
+      "technical_exception_rate",
+      "source_quote_verification_rate",
+      "method_disagreement",
+      "agreement_with_machine_provisional_anchors_as_diagnostic_only"
+    ],
+    "requires_independent_reference": [
+      "formal_decision_accuracy",
+      "formal_method_superiority",
+      "formal_error_acceptance",
+      "formal_risk_coverage"
+    ]
+  },
+  "optional_triggered_manual_audit": {
+    "default_new_annotation_count": 0,
+    "trigger_conditions": [
+      "a_reviewer_requests_confirmatory_decision_accuracy",
+      "a_new_claim_requires_independent_semantic_judgement",
+      "automatic_checks_conflict",
+      "a_high_impact_error_cannot_be_resolved_from_source_data"
+    ],
+    "sampling_rule": "Audit only the triggered items plus a frozen small random spot-check; do not annotate the full corpus by default."
+  },
+  "paper_claim_boundary": "The completed 20-paper factual-anchor Reference supports exploratory descriptive accuracy. Large-scale claims rely on automatic source, execution and fail-closed diagnostics. The unannotated decision-preservation set is optional and cannot support formal accuracy or superiority unless independently referenced later."
+}

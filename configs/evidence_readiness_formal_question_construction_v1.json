@@ -1,0 +1,30 @@
+{
+  "protocol_id": "evidence_readiness_formal_question_construction_v1",
+  "frozen_at": "2026-07-16",
+  "source_manifest": "data/corpus/evidence_readiness_v3/formal_verified_manifest.csv",
+  "source_manifest_expected_rows": 101,
+  "agent_core_commit": "7854f9316d71ed107e801f00e0a92fb1fe8ac960",
+  "question_builder_commit": "2eb0d93765764dbf0e848897862f71c422d1628d",
+  "question_builder_model": "gpt-5.6-terra",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 360,
+  "max_retries": 1,
+  "max_source_chars": 60000,
+  "parallel_workers": 4,
+  "formal_packet_root": "results/evidence_readiness_v3/formal_question_packets",
+  "formal_batch_audit": "results/evidence_readiness_v3/formal_question_packet_batch_audit.json",
+  "formal_uniqueness_audit": "results/evidence_readiness_v3/formal_question_uniqueness_precheck.json",
+  "selection_contract": [
+    "one machine-provisional scalar or range question at most per verified paper",
+    "the result must be author-reported original research rather than a cited background value",
+    "the question must not reveal the numeric answer",
+    "the exact quote must contain the outcome value, compact unit, metric basis and every required semantic keyword",
+    "reviews and papers without a suitable one-quote scalar or range must abstain",
+    "only packets passing the deterministic same-metric uniqueness precheck may enter the tested Agent input freeze"
+  ],
+  "used_for_tuning": false,
+  "machine_provisional_not_gold": true,
+  "formal_accuracy_claim_allowed": false,
+  "post_run_change_rule": "After formal question construction begins, these 101 papers cannot be used to alter the question builder, uniqueness logic, Agent core or prompt. Any altered item becomes adaptation and must be removed from the formal set.",
+  "claim_boundary": "This protocol prospectively constructs and screens query-conditioned Agent inputs across the sealed 101-paper full-text frame. Passing the screen means only that one machine-provisional answer is deterministically identifiable under the frozen semantic signature; correctness and accuracy remain blocked until the deferred blinded expert reference."
+}

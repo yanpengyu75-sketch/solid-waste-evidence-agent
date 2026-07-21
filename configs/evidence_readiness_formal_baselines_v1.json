@@ -1,0 +1,23 @@
+{
+  "evaluation_id": "evidence_readiness_formal_baselines_v1",
+  "frozen_at": "2026-07-16",
+  "agent_input_manifest": "data/corpus/evidence_readiness_v3/formal_agent_input_manifest.csv",
+  "agent_input_freeze_audit": "results/evidence_readiness_v3/formal_agent_input_freeze_audit.json",
+  "baseline_output_root": "results/evidence_readiness_v3/formal_baseline_runs",
+  "baseline_batch_audit": "results/evidence_readiness_v3/formal_baseline_batch_run_audit.json",
+  "baseline_execution_audit": "results/evidence_readiness_v3/formal_baseline_execution_audit.json",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 360,
+  "max_source_chars": 50000,
+  "parallel_workers": 4,
+  "methods": [
+    "direct_llm",
+    "keyword_rule"
+  ],
+  "runtime_visibility": "Each baseline receives only the frozen verified article and scientific question. It cannot read the Agent output, question packet, provisional anchor, human reference or other baseline output.",
+  "direct_llm_definition": "One structured answer from the same model and query-conditioned source-page selector, without the full claim schema, deterministic evidence gate or readiness gate. Quote verification is recorded after generation but does not change the baseline answer.",
+  "keyword_rule_definition": "A deterministic question-token and numeric-sentence retrieval baseline with no LLM, no provisional anchor and no process-specific schema.",
+  "used_for_tuning": false,
+  "formal_accuracy_claim_allowed_before_human_reference": false
+}

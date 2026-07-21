@@ -1,0 +1,187 @@
+{
+  "benchmark_id": "solid_waste_decision_benchmark_v1",
+  "version": "1.0.0",
+  "registered_at": "2026-07-14",
+  "agent_code_commit": "79b035c4dc999da85fe99c866a07dd0adf707434",
+  "model": {
+    "id": "gpt-5.6-sol",
+    "reasoning_effort": "low",
+    "max_retries": 2,
+    "temperature_policy": "structured output through authenticated Codex CLI"
+  },
+  "purpose": [
+    "measure source-grounded extraction fidelity",
+    "test whether extracted data preserves route ranking and environmental hotspots",
+    "identify cases in which performance constraints or functional-unit choices change the engineering decision"
+  ],
+  "claim_scope": "Retrospective fixed-chain benchmark using curated source-grounded text extracts. The three scored papers were used during development and therefore test reproducibility and downstream decision fidelity, not raw-PDF extraction or unseen generalization.",
+  "scored_cases": [
+    {
+      "case_id": "shi2021_fly_ash_gpc",
+      "citation": "Shi et al. 2021, Materials 14, 7375",
+      "doi": "10.3390/ma14237375",
+      "process_family": "fly-ash geopolymer concrete",
+      "archetype": "alkali_activated_concrete",
+      "benchmark_role": "retrospective_development",
+      "source_input": "data/raw/public_cases/shi2021_gpc_s3_table.txt",
+      "gold": "data/raw/public_cases/shi2021_gpc_gold.json",
+      "stored_prediction": "results/public_extraction_prediction.json",
+      "stored_extraction_report": "results/public_extraction_benchmark.json",
+      "background_factors": "data/raw/public_cases/shi2021_gpc_factors.json",
+      "agent_output_dir": "results/fixed_paper_benchmark_v1/agent_runs/shi2021_fly_ash_gpc",
+      "decision_endpoints": [
+        "best mixture within each strength grade",
+        "pairwise within-grade route ranking",
+        "largest foreground GWP contributor",
+        "change from maximum-waste heuristic to LCA-qualified choice"
+      ],
+      "sha256": {
+        "source_input": "7b6823edeede2cae4ab9a0ca27a3c914ff88f7dc60cee8525d956bb7d347b587",
+        "gold": "a357e60e83571ff1b37393a8e80c1460b7c410a211fec701346de9e04f3ea263",
+        "stored_prediction": "4281982ddd62a144a0c00bcc67f8f11d34faa5d83773c4a3d35d97e3673bac5b",
+        "stored_extraction_report": "2994c7a792c6790d142042299ef093a956f1e6497c6c92bfa9d0a9ab04e263f2",
+        "background_factors": "73038ad06cf2c3a51a9e167b2d76dd641a2bb715b8154026ea193955cc6cb1b3"
+      }
+    },
+    {
+      "case_id": "silva2023_copper_slag_concrete",
+      "citation": "Silva et al. 2023, Materials 16, 6677",
+      "doi": "10.3390/ma16206677",
+      "process_family": "cement substitution with copper slag",
+      "archetype": "material_substitution",
+      "benchmark_role": "retrospective_development",
+      "source_input": "data/raw/public_cases/copper_slag_performance_2023/case_text.txt",
+      "gold": "data/raw/public_cases/copper_slag_performance_2023/gold.json",
+      "stored_prediction": "results/copper_slag_performance_extraction_prediction.json",
+      "stored_extraction_report": "results/copper_slag_performance_extraction_benchmark.json",
+      "background_factors": "data/factors/ecoinvent_3_10_cutoff_cml_v4_8_factor_registry.csv",
+      "agent_output_dir": "results/fixed_paper_benchmark_v1/agent_runs/silva2023_copper_slag_concrete",
+      "decision_endpoints": [
+        "unconstrained lowest-GWP mixture",
+        "strength- and durability-constrained mixture",
+        "pairwise route ranking",
+        "largest contributor by impact category",
+        "multi-impact burden-shifting screen"
+      ],
+      "sha256": {
+        "source_input": "2747242eecfa6b89ce19a18b92733141428361d07574314d379dc9d8ee451a00",
+        "gold": "f7ec09128321e182568b39a064559291d0bf32b05c4973d7bb66bcd6fa0d2cba",
+        "stored_prediction": "526b8e4c8a979c0d90d3994dac1cf86f9a61c1afe82fe141c0f30b2b63004d7d",
+        "stored_extraction_report": "f7e3a35ed16642f4f013e6d10e718bb88d86fff6cf68d49ed42b95bf0a285780",
+        "background_factors": "a17f31526911460c87b406e0405fb1781578f8e8e661baa84eb711322b61a7fd"
+      }
+    },
+    {
+      "case_id": "li2026_graphite_tailings_membrane",
+      "citation": "Li et al. 2026, Chemical Engineering Journal 527, 171733",
+      "doi": "10.1016/j.cej.2025.171733",
+      "process_family": "waste-derived ceramic membrane",
+      "archetype": "separation_membrane",
+      "benchmark_role": "retrospective_development",
+      "source_input": "data/raw/public_cases/graphite_tailings_membrane_2026/case_text.txt",
+      "gold": "data/raw/public_cases/graphite_tailings_membrane_2026/gold.json",
+      "stored_prediction": "results/graphite_membrane_extraction_prediction.json",
+      "stored_extraction_report": "results/graphite_membrane_extraction_benchmark.json",
+      "background_factors": "data/factors/ecoinvent_3_10_cutoff_graphite_membrane_cml_factor_registry.csv",
+      "agent_output_dir": "results/fixed_paper_benchmark_v1/agent_runs/li2026_graphite_tailings_membrane",
+      "decision_endpoints": [
+        "best formulation per square metre",
+        "best formulation per cubic metre treated",
+        "functional-unit ranking reversal",
+        "manufacturing-to-operation hotspot shift",
+        "lifetime crossover"
+      ],
+      "sha256": {
+        "source_input": "d3ef73a8b29db54e9c201f0d8448c2bf91656e099a76d88c668c917efaacc193",
+        "gold": "71515aa8474ba3808e0b9384f785b07da8bcb8a1ca7fb56a7dd76aeb124e9a59",
+        "stored_prediction": "54f4f9bf81124b1e391b8e110c3552373a13ae29dcd3a576d5c1aa011fd22dee",
+        "stored_extraction_report": "a28f9eb2617cadcf7b737eff80c5cbe892cac3e825cea1e88f32e84f80b2d6ac",
+        "background_factors": "645722930b533dba3482b8e82ef9e2aa15e42e20a379ebb9a5359bb11424f729"
+      }
+    }
+  ],
+  "annotation_queue": [
+    {
+      "case_id": "nc2025_alkaline_solid_waste_aam",
+      "title": "Utilizing alkaline solid waste for low-carbon construction material via in-situ calcium phase design",
+      "journal": "Nature Communications",
+      "year": 2025,
+      "process_family": "steel-slag prehydration and alkali activation",
+      "source_files": [
+        "data/raw/blind_tests/fourth_nature_communications_2025/source.pdf"
+      ],
+      "sha256": [
+        "cc9c1ccf35ac6bba4aa98314a94f74eba175150d28bd17c5e28cbd5226a7c75c"
+      ],
+      "status": "adaptation_case_requires_independent_gold"
+    },
+    {
+      "case_id": "nc2024_flash_cathode_recycling",
+      "title": "Nondestructive flash cathode recycling",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "process_family": "spent-battery cathode recycling",
+      "source_files": [
+        "data/raw/blind_tests/sixth_nature_communications_2024/source.pdf",
+        "data/raw/blind_tests/sixth_nature_communications_2024/supplement.pdf"
+      ],
+      "sha256": [
+        "35da04a47576374a8fb21688ef716b1a82ed85f0c26051a624e8192a4fe87873",
+        "357e9e234d2d0da940dbedf32078195cbde8b92cd3dac00d728c6e4cf0259936"
+      ],
+      "status": "frozen_challenge_requires_independent_gold"
+    },
+    {
+      "case_id": "nc2025_polycotton_recycling",
+      "title": "Polycotton waste textile recycling by sequential hydrolysis and glycolysis",
+      "journal": "Nature Communications",
+      "year": 2025,
+      "process_family": "mixed-textile chemical recycling",
+      "source_files": [
+        "data/raw/blind_tests/seventh_nature_communications_2025/source.pdf",
+        "data/raw/blind_tests/seventh_nature_communications_2025/supplement.pdf"
+      ],
+      "sha256": [
+        "25f3703995b027f8b1511548d195db822fd2bb6ac4ddb04670b8cd755c1d4c8e",
+        "9b36daadf5c54825c92ce49fee1b7b36347a5d12fe5d6cbe076568ed2940fb2a"
+      ],
+      "status": "adaptation_case_requires_independent_gold"
+    },
+    {
+      "case_id": "nc2025_waste_cement_electrolysis",
+      "title": "Low-emission cement clinker precursor production, enabled by electrolytic extraction of calcium from waste cement",
+      "journal": "Nature Communications",
+      "year": 2025,
+      "process_family": "mineral-electrochemical waste-cement recycling",
+      "source_files": [
+        "data/raw/blind_tests/eighth_nature_communications_2025/source.pdf",
+        "data/raw/blind_tests/eighth_nature_communications_2025/supplement.pdf"
+      ],
+      "sha256": [
+        "a0edd73f3ab335aa70369520452f2341438def2c74904dc299ab4b975be0d230",
+        "0e2ffc011c81e6173713b1000beb50da9c5a13ef1c55c40f8bdfbc0140fc816d"
+      ],
+      "status": "sealed_structural_transfer_requires_independent_gold"
+    }
+  ],
+  "publication_gates": {
+    "minimum_independently_annotated_papers": 8,
+    "minimum_process_families": 4,
+    "minimum_independent_annotators_per_paper": 2,
+    "required_methods": [
+      "direct_llm",
+      "schema_only_llm",
+      "full_agent",
+      "expert_gold"
+    ],
+    "required_repeated_runs_per_model_method": 3,
+    "required_primary_endpoints": [
+      "field-level extraction F1 or exact match",
+      "route-ranking agreement",
+      "top-1 decision agreement",
+      "hotspot agreement",
+      "manual correction time",
+      "abstention calibration"
+    ]
+  }
+}

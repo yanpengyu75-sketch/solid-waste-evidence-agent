@@ -1,0 +1,13 @@
+{
+  "run_config_id": "formal_cementitious_candidate_run_v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-07-14",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 240,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "Model and extraction settings are frozen. Only candidate rank range, method and worker count may be selected at runtime.",
+  "claim_boundary": "Outputs are machine-extracted formal candidates. They may estimate corpus yield and exploratory learning stability but cannot establish extraction accuracy or downstream utility before blinded human Gold."
+}

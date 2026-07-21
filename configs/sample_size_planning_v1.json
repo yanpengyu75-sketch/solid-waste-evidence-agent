@@ -1,0 +1,28 @@
+{
+  "study_id": "solid_waste_sample_size_planning_v1",
+  "version": "1.0.0",
+  "status": "prepared_not_frozen",
+  "candidate_pool_size": 300,
+  "screening_reference_size": 20,
+  "confidence_level": 0.95,
+  "gold_precision_scenarios": {
+    "expected_field_accuracy": [0.5, 0.8, 0.9],
+    "target_ci_half_width": [0.05, 0.075, 0.1],
+    "mean_scored_fields_per_paper": [10, 20, 30],
+    "within_paper_icc": [0.0, 0.1, 0.2]
+  },
+  "screening_yield_scenarios": {
+    "possible_included_counts": [4, 8, 12, 16]
+  },
+  "prediction_learning_stability": {
+    "status": "pending_observed_paper_grouped_learning_curves",
+    "required_inputs": [
+      "eligible_paper_count_after_protocol_screening",
+      "paper_grouped_learning_curve",
+      "sealed_test_error_distribution",
+      "predefined_practical_error_tolerance"
+    ],
+    "cannot_be_frozen_from_candidate_pool_size_alone": true
+  },
+  "interpretation": "Scenario calculations prepare the protocol but do not freeze the formal corpus or Gold size. Final thresholds require observed screening yield, clustered field counts and paper-grouped prediction stability."
+}

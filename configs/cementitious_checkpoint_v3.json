@@ -1,0 +1,13 @@
+{
+  "run_config_id": "cementitious_checkpoint_v3",
+  "version": "3.0.0",
+  "frozen_at": "2026-07-15",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 600,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "No model, prompt, schema, timeout or source overrides are allowed within this frozen sequential checkpoint.",
+  "claim_boundary": "This batch extends the unchanged cementitious adapter to a newly discovered and frozen metadata pool. It is a sequential extraction checkpoint; without blinded human Gold it cannot support extraction accuracy, formal predictive performance or generalization claims."
+}

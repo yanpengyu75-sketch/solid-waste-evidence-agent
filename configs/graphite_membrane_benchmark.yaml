@@ -1,0 +1,34 @@
+project: industrial_solid_waste_lci_agent_mvp
+source_case: li2026_graphite_tailings_ceramic_membrane
+process_archetype: waste_derived_ceramic_membrane_for_oily_water
+functional_units:
+  - 1 m2 membrane
+  - 1 m3 treated oily water meeting at least 98 percent rejection
+extraction:
+  input: data/raw/public_cases/graphite_tailings_membrane_2026/case_text.txt
+  gold: data/raw/public_cases/graphite_tailings_membrane_2026/gold.json
+  prompt_version: graphite_membrane_v0.1
+  schema_fields:
+    - formulation mass percentages
+    - J0, Js, Jp and Jc
+    - replacement basis
+    - sintering temperature and transmembrane pressure
+    - conflicting feed concentration, sample code and FRR evidence
+model:
+  provider: authenticated_codex_cli
+  model_id: freeze_from_runtime_config_and_report_in_result
+  temperature: deterministic_structured_output
+metrics:
+  extraction:
+    - numeric_field_exact_match
+    - sample_code_exact
+    - replacement_basis_exact
+    - source_conflict_detection
+  downstream:
+    - best_mix_per_m2_agreement
+    - best_mix_per_m3_agreement
+    - lifetime_crossover_absolute_error
+notes:
+  - The LLM extracts reported raw values but does not calculate FRR or LCIA.
+  - Conflict checks, functional-unit conversion and crossover calculations are deterministic.
+  - This single source is a chain-validation case, not a generalization benchmark.

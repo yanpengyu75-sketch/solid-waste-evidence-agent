@@ -1,0 +1,18 @@
+{
+  "protocol_id": "decision_preservation_anchor_precheck_v1",
+  "designed_at": "2026-07-20",
+  "status": "frozen_before_verified_fulltext_precheck",
+  "source_manifest": "data/corpus/decision_preservation_v1/verified_fulltext_manifest_v1.csv",
+  "target_item_construction_queue": 34,
+  "minimum_per_available_process_family": 3,
+  "minimum_anchor_score": 12,
+  "minimum_top_score_margin_for_unique": 2,
+  "paper_audit_root": "results/decision_preservation_v1/anchor_precheck/papers",
+  "batch_audit": "results/decision_preservation_v1/anchor_precheck/batch_audit.json",
+  "item_construction_queue": "data/corpus/decision_preservation_v1/decision_item_construction_queue_v1.csv",
+  "selection_rule": "Select only machine-provisional spans containing a decision phrase, a numeric token and an explicit unit. Balance the queue across available process families before filling by frozen score and source rank.",
+  "machine_provisional_not_gold": true,
+  "eligible_for_agent_input": false,
+  "used_for_tuning": false,
+  "claim_boundary": "The precheck prioritizes full texts for independent decision-item construction. It does not establish the correct decision, final question, Agent accuracy or decision preservation."
+}

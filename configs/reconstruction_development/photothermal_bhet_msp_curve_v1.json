@@ -1,0 +1,20 @@
+{
+  "reconstruction_id": "photothermal_bhet_msp_curve_development_v1",
+  "claim_id": "10.1038_s41467-024-47024-x__fig5d_msp_curve",
+  "operation": "curve_from_xy",
+  "source_path": "data/corpus/fulltext/evidence_readiness_v3/retrieval_pilot_development/source_data/battery_or_e_waste_recovery__0153__source_data_1.xlsx",
+  "source_sha256": "65c891a3a9486e515c8383dff0ab2a21d1819ef631f80e98faf870903bd66dee",
+  "source_type": "publisher_dataset",
+  "sheet_name": "Fig. 5d",
+  "value_column": null,
+  "x_column": "Feed capacity (K ton year–1)",
+  "y_column": "MSP of recycled BHET ($ kg–1)",
+  "item_column": null,
+  "score_column": null,
+  "direction": null,
+  "parameter_name": null,
+  "parameter_unit": null,
+  "unit_or_type": "feed capacity (K ton year−1) versus minimum selling price of recycled BHET ($ kg−1)",
+  "basis": "publisher Source Data for Figure 5d",
+  "source_locator": "Nature Communications Source Data; Figure 5d"
+}

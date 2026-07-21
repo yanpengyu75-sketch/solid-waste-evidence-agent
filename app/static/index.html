@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Solid Waste LCI Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+          <h1>Waste LCI<br>Workbench</h1>
+        </div>
+      </div>
+
+      <section class="upload-section">
+        <div class="section-heading">
+          <span>01</span>
+          <h2>论文输入</h2>
+        </div>
+        <label id="dropZone" class="drop-zone" for="fileInput">
+          <input id="fileInput" type="file" accept=".pdf,.txt,.md,.text">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>
+            </svg>
+          </div>
+          <strong>拖入 PDF 或文本</strong>
+          <small>或点击选择，最大 50 MB</small>
+        </label>
+        <div id="fileCard" class="file-card hidden">
+          <div class="file-type">PDF</div>
+          <div class="file-meta">
+            <strong id="fileName">—</strong>
+            <small id="fileStatus">等待上传</small>
+          </div>
+          <button id="replaceFile" class="icon-button" title="替换文件">↻</button>
+        </div>
+      </section>
+
+      <section class="config-section">
+        <div class="section-heading">
+          <span>02</span>
+          <h2>运行设置</h2>
+        </div>
+        <label class="field">
+          <span>模型</span>
+          <input id="modelInput" value="gpt-5.6-sol" spellcheck="false">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>推理强度</span>
+            <select id="effortSelect">
+              <option value="minimal">minimal</option>
+              <option value="low" selected>low</option>
+              <option value="medium">medium</option>
+              <option value="high">high</option>
+              <option value="xhigh">xhigh</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>超时 / 秒</span>
+            <input id="timeoutInput" type="number" min="30" max="1800" value="360">
+          </label>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="system-line">
+          <span id="connectionDot" class="status-dot"></span>
+          <span id="connectionText">正在建立本地会话</span>
+        </div>
+        <button id="newSessionButton" class="text-button">新建会话</button>
+      </div>
+    </aside>
+
+    <main class="conversation-panel">
+      <header class="conversation-header">
+        <div>
+          <p class="eyebrow">EVIDENCE-CONSTRAINED ANALYSIS</p>
+          <h2>论文对话</h2>
+        </div>
+        <div class="header-status">
+          <span id="stateBadge" class="state-badge waiting_for_file">等待文件</span>
+          <span id="headerFileName" class="header-filename">尚未上传</span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div id="quickActions" class="quick-actions hidden">
+        <button data-prompt="展示过程图">过程图</button>
+        <button data-prompt="有哪些缺失项需要复核？">缺失项</button>
+        <button data-prompt="证据核验情况怎么样？">证据</button>
+        <button data-prompt="为什么没有完成 LCA？">LCA 状态</button>
+        <button data-prompt="有哪些文件可以下载？">导出</button>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="messageInput" rows="1" placeholder="上传论文后，发送“开始分析”……"></textarea>
+          <button id="sendButton" class="send-button" title="发送">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h13m-5-5 5 5-5 5"/>
+            </svg>
+          </button>
+        </div>
+        <p class="composer-note">数值计算只使用已核验证据；缺失项不会由模型估算。</p>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <header class="inspector-header">
+        <div>
+          <p class="eyebrow">LIVE AUDIT</p>
+          <h2>结果检查器</h2>
+        </div>
+        <span id="runIndicator" class="run-indicator">IDLE</span>
+      </header>
+
+      <section class="metric-grid">
+        <article>
+          <span>清单项</span>
+          <strong id="flowCount">—</strong>
+        </article>
+        <article>
+          <span>工艺节点</span>
+          <strong id="operationCount">—</strong>
+        </article>
+        <article>
+          <span>证据通过</span>
+          <strong id="evidenceCount">—</strong>
+        </article>
+        <article>
+          <span>复核项</span>
+          <strong id="reviewCount">—</strong>
+        </article>
+      </section>
+
+      <section class="inspector-section">
+        <div class="inspector-section-title">
+          <h3>Passport</h3>
+          <span id="passportState">尚未生成</span>
+        </div>
+        <dl class="passport-list">
+          <div><dt>工艺路由</dt><dd id="archetypeValue">—</dd></div>
+          <div><dt>废物</dt><dd id="wasteValue">—</dd></div>
+          <div><dt>目标产品</dt><dd id="productValue">—</dd></div>
+          <div><dt>功能单位</dt><dd id="functionalUnitValue">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="inspector-section process-section">
+        <div class="inspector-section-title">
+          <h3>过程图</h3>
+          <span id="graphLabel">等待分析</span>
+        </div>
+        <div id="processGraph" class="process-graph empty-state">
+          <div class="empty-orbit"></div>
+          <p>分析完成后显示工艺节点</p>
+        </div>
+      </section>
+
+      <section class="inspector-section">
+        <div class="inspector-section-title">
+          <h3>可下载产物</h3>
+          <span id="artifactLabel">0 files</span>
+        </div>
+        <div id="artifactList" class="artifact-list">
+          <p class="muted">尚无产物</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

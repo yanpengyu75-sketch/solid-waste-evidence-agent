@@ -1,0 +1,14 @@
+{
+  "adaptation_id": "evidence_readiness_query_conditioning_adaptation_v1",
+  "designed_at": "2026-07-16",
+  "role": "query_conditioning_adaptation_after_external_challenge_v1",
+  "source_evaluation": "evidence_readiness_external_challenge_v1",
+  "used_for_tuning": true,
+  "eligible_for_formal_evaluation": false,
+  "formal_performance_claim_allowed": false,
+  "scientific_question": "What quantitative conversion, yield, recovery, or product-performance outcomes are reported for the waste valorization route, including ranges and optimized objective values?",
+  "max_claims": 8,
+  "output_root": "results/claim_readiness_query_adaptation_v1",
+  "paper_config_path": "configs/evidence_readiness_external_challenge_v1.json",
+  "claim_boundary": "The four papers and their frozen anchors were already evaluated in external challenge v1. This rerun may diagnose whether adding one process-independent scientific question improves target selection, but it is adaptation evidence and cannot be reported as unseen performance."
+}

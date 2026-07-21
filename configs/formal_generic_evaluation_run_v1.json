@@ -1,0 +1,13 @@
+{
+  "run_config_id": "formal_generic_evaluation_run_v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-07-14",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 240,
+  "max_source_chars": 60000,
+  "max_retries": 1,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "Any CLI override makes the run non-formal and must be recorded in the run audit.",
+  "claim_boundary": "Outputs are frozen evaluation predictions and cannot be used to modify the generic core."
+}

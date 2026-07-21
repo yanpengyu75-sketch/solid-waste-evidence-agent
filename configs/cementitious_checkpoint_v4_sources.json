@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "batch": "unseen_v2",
+      "manifest": "data/corpus/discovery/cementitious_v2/cementitious_unseen_v2_manifest.csv",
+      "run_root": "results/cementitious_unseen_v2"
+    },
+    {
+      "batch": "checkpoint_v3",
+      "manifest": "data/corpus/discovery/cementitious_v3_checkpoint/cementitious_checkpoint_v3_manifest.csv",
+      "run_root": "results/cementitious_checkpoint_v3"
+    },
+    {
+      "batch": "checkpoint_v4",
+      "manifest": "data/corpus/discovery/cementitious_v3_checkpoint/cementitious_checkpoint_v4_manifest.csv",
+      "run_root": "results/cementitious_checkpoint_v4"
+    }
+  ],
+  "output_dir": "results/cementitious_checkpoint_v4/combined_datasets",
+  "learning_config": "configs/cementitious_checkpoint_v4_learning_curve.json"
+}

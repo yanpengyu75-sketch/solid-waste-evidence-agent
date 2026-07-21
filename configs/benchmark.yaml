@@ -1,0 +1,42 @@
+project: mineral_industrial_solid_waste_lci_mvp
+process_archetype: fly_ash_geopolymer_concrete
+functional_unit: 1 m3 concrete at specified target strength
+source_case: shi2021_gpc_s3
+methods:
+  - manual_gold
+  - direct_llm
+  - schema_only
+  - agent_workflow
+  - fixed_pipeline_ablation
+model:
+  provider: codex_cli_or_http
+  model_id: freeze_from_runtime_config
+  temperature: 0
+  prompt_version: v0.1
+splits:
+  rule: source_case_grouped
+  pilot: public_s3_rows_1_to_4
+  development: public_s3_rows_5_to_8
+  held_out: public_s3_rows_9_to_12
+metrics:
+  extraction:
+    - field_exact_match
+    - numeric_relative_error
+    - unit_accuracy
+    - evidence_locator_accuracy
+    - missingness_precision
+  physical:
+    - mass_closure_error
+    - elemental_closure_error
+    - illegal_range_rate
+    - unresolved_case_rate
+  downstream:
+    - partial_gwp_error
+    - within_grade_rank_agreement
+    - hotspot_agreement
+    - strength_constraint_satisfaction
+    - manual_correction_time
+notes:
+  - Public S3 rows are a smoke-test benchmark, not a statistically sufficient publication benchmark.
+  - The split is deliberately source-case grouped for future multi-source expansion.
+  - Background factors and allocation assumptions must be versioned before publication.

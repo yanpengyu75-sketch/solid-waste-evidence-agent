@@ -1,0 +1,31 @@
+{
+  "requirements_id": "evidence_readiness_prepublication_requirements_v1",
+  "designed_at": "2026-07-16",
+  "primary_study_config": "configs/evidence_readiness_robustness_study_v3.json",
+  "sample_size_rule": "No fixed paper or Gold count is imposed here. Formal counts must be frozen after observed full-text yield and precision or confidence-interval justification.",
+  "required_automatic_stages_before_human_reference": [
+    "common_contract_and_readiness_gate",
+    "prospective_question_anchor_benchmark_protocol",
+    "question_anchor_uniqueness_precheck",
+    "stratified_cross_process_corpus_manifest",
+    "reported_result_reconstruction_pipeline",
+    "decision_robustness_pipeline",
+    "baseline_and_selective_metric_pipeline"
+  ],
+  "required_stages_before_writing_and_figures": [
+    "formal_sample_size_justification",
+    "formal_cross_process_execution",
+    "reported_result_reconstruction_results",
+    "decision_robustness_results_or_pre_registered_no_eligible_claim_result",
+    "single_expert_blinded_reference_results"
+  ],
+  "not_required_for_primary_study": [
+    "cementitious_prediction_model",
+    "cross_process_prediction_model",
+    "full_process_specific_gold",
+    "human_efficiency_experiment",
+    "optional_fulltext_screening_validation",
+    "decision_preservation_v2_full_human_reference"
+  ],
+  "claim_boundary": "This checklist follows the frozen evidence-readiness and decision-robustness study. Legacy cementitious and generic-extraction blockers must not be promoted back into primary-paper requirements."
+}

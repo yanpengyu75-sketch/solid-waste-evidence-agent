@@ -1,0 +1,13 @@
+{
+  "run_config_id": "cementitious_unseen_v2",
+  "version": "2.1.0",
+  "frozen_at": "2026-07-15",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 600,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "No model, prompt, schema, timeout or source overrides are allowed within this frozen unseen batch.",
+  "claim_boundary": "This batch evaluates a frozen post-adaptation extraction pipeline on papers not present in development, adaptation, screening or prior formal candidate roles. It is an unseen extraction stress test; without blinded Gold it cannot support extraction accuracy, downstream predictive utility or generalization claims."
+}

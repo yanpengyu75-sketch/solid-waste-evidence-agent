@@ -1,0 +1,31 @@
+{
+  "study_id": "cementitious_fulltext_screening_v1",
+  "version": "1.0.0",
+  "frozen_at": "2026-07-14",
+  "purpose": "candidate_prioritization_for_human_fulltext_review",
+  "may_define_formal_inclusion": false,
+  "may_count_as_rq1_extraction_result": false,
+  "may_create_gold_labels": false,
+  "may_enter_sealed_test": false,
+  "development_manifest": "data/corpus/discovery/cementitious_v1/screening_development_manifest.csv",
+  "rule_change_log": "data/corpus/discovery/cementitious_v1/screening_rule_change_log.csv",
+  "validation_manifest": "data/corpus/discovery/cementitious_v1/screening_validation_manifest.csv",
+  "development_role": "pilot_screening_development",
+  "validation_role": "optional_supplementary",
+  "validation_status": "deferred_optional_no_claim",
+  "blocks_primary_study": false,
+  "validation_target": 20,
+  "screening_code_commit": "3ad1f15",
+  "optional_future_validation": {
+    "independent_from_rule_development": true,
+    "frozen_before_scoring": true,
+    "reference": "blinded_human_reference_decision",
+    "minimum_report": "blind_confusion_matrix",
+    "preferred_metrics": [
+      "precision",
+      "recall",
+      "f1",
+      "specificity"
+    ]
+  }
+}

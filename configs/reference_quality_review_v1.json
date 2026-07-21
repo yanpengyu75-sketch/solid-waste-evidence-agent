@@ -1,0 +1,158 @@
+{
+  "review_id": "reference_quality_review_v1",
+  "status": "confirmed_by_single_expert",
+  "do_not_apply_to_gold_without_expert_confirmation": true,
+  "expert_confirmation": {
+    "status": "confirmed",
+    "confirmed_at": "2026-07-20",
+    "scope": "all_six_proposed_corrections",
+    "confirmation_source": "user confirmation in the active Codex task"
+  },
+  "source_workbook": "outputs/formal_reference_v1/formal_single_expert_reference_working_v1.xlsx",
+  "proposed_corrections": [
+    {
+      "paper_id": "polymer_or_textile_recycling__0216",
+      "doi": "10.1038/s41467-022-31078-w",
+      "scientific_question": "What PX yield was obtained from PET on CuNa/SiO2 (HT)?",
+      "current_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[32]",
+        "reference_unit_or_type": "%",
+        "reference_page": 3
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[100]",
+        "reference_unit_or_type": "%",
+        "reference_page": 2,
+        "reference_locator": "Results and discussion — Catalytic tests for hydrogen-free conversion of PET in alcohols",
+        "reference_quote": "A 100% PX yield was obtained on CuNa/SiO2 (HT) (Supplementary Fig. 4)."
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/polymer_or_textile_recycling__0216_d1b7a6aec6.pdf",
+      "evidence_render": null,
+      "evidence_note": "The article text explicitly reports 100% PX yield for CuNa/SiO2 (HT); Table 1 also reports PX yield of 100 for CuNa/SiO2."
+    },
+    {
+      "paper_id": "battery_or_e_waste_recovery__0200",
+      "doi": "10.1038/s42004-023-00844-2",
+      "scientific_question": "For mechanochemical lithium recycling from cathode chemistries using process 2 with a carbonatization step, what Li yield was achieved?",
+      "current_reference": {
+        "reference_answerability": "uncertain",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[70]",
+        "reference_unit_or_type": "%",
+        "reference_page": 6
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "range",
+        "reference_values_json": "[55.6, 75.9]",
+        "reference_unit_or_type": "%",
+        "reference_page": 6,
+        "reference_locator": "Conclusions",
+        "reference_quote": "Therefore, a carbonatization step was introduced in process 2, which reduced the number of steps and a significant increase in Li yield (55.6–75.9%)."
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/battery_or_e_waste_recovery__0200_a7dc21009f.pdf",
+      "evidence_render": null,
+      "evidence_note": "The conclusion reports a range across cathode chemistries, not a single 70% value."
+    },
+    {
+      "paper_id": "metal_leaching_and_recovery__0137",
+      "doi": "10.3390/su14020935",
+      "scientific_question": "What copper bioleaching was achieved by Pleurotus florida from E-waste?",
+      "current_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "range",
+        "reference_values_json": "[10.5, 18]",
+        "reference_unit_or_type": "%",
+        "reference_page": 7
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[18.0]",
+        "reference_unit_or_type": "%",
+        "reference_page": 7,
+        "reference_locator": "Desorption of Copper and Iron Ions by Different Microbial Cultures",
+        "reference_quote": "The test cultures exhibited variable copper recovery efficiencies varying between 10.5% and 18.0% in the following order: P. florida (18.0%) > Pseudomonas spp. (16.6%) > A. niger (15.2%) > Streptomyces spp. (15.0%) > G. lucidum (14.6%) > T. versicolor (13.2%) > L. edodes (10.5%)."
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/metal_leaching_and_recovery__0137_33eeb9c733.pdf",
+      "evidence_render": null,
+      "evidence_note": "The question asks specifically for Pleurotus florida, for which the paper reports 18.0%; 10.5–18.0% is the range across all tested cultures."
+    },
+    {
+      "paper_id": "polymer_or_textile_recycling__0207",
+      "doi": "10.1002/anie.202502474",
+      "scientific_question": "What polymer yield was obtained for PA6 after precipitation in acetone in the cosolvent-based recycling protocol?",
+      "current_reference": {
+        "reference_answerability": "uncertain",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[95]",
+        "reference_unit_or_type": "%",
+        "reference_page": null
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[99.2]",
+        "reference_unit_or_type": "%",
+        "reference_page": 5,
+        "reference_locator": "Recycling Protocol and Regenerated PA",
+        "reference_quote": "After precipitating the polymer in acetone (PA6: 99.2% yield)"
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/polymer_or_textile_recycling__0207_913762d4c2.pdf",
+      "evidence_render": null,
+      "evidence_note": "The article explicitly reports a PA6 yield of 99.2% after precipitation in acetone."
+    },
+    {
+      "paper_id": "metal_leaching_and_recovery__0148",
+      "doi": "10.1007/s10163-021-01325-1",
+      "scientific_question": "For bottom ash processed using the software-generated parameter settings, what copper yield was obtained in the actual experiment at an enrichment of 4.4?",
+      "current_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[41]",
+        "reference_unit_or_type": "%",
+        "reference_page": 8
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[41.4]",
+        "reference_unit_or_type": "%",
+        "reference_page": 8,
+        "reference_locator": "Actual experiment using software-generated parameter settings",
+        "reference_quote": "An actual experiment with these software-generated parameter settings resulted in an enrichment of 4.4 at a yield of 41.4% (cross (+) in Fig. 6, left)."
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/metal_leaching_and_recovery__0148_b6a15185d7.pdf",
+      "evidence_render": null,
+      "evidence_note": "The reported yield is 41.4%; the current Reference rounds it to 41% despite the source providing one decimal place."
+    },
+    {
+      "paper_id": "metal_leaching_and_recovery__0133",
+      "doi": "10.3390/min11060586",
+      "scientific_question": "Following closed-circuit flotation of zinc acid-leaching residue, what amount of silver was obtained in the concentrate?",
+      "current_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[9256.1]",
+        "reference_unit_or_type": "g/t",
+        "reference_page": 4
+      },
+      "proposed_reference": {
+        "reference_answerability": "explicit_answer",
+        "reference_outcome_kind": "scalar",
+        "reference_values_json": "[9256.41]",
+        "reference_unit_or_type": "g/t",
+        "reference_page": 6,
+        "reference_locator": "Closed-circuit flotation results",
+        "reference_quote": "The experimental results indicated the amount of silver in the concentrate was 9256.41 g/t, which corresponded to an 80.32% recovery, while the zinc grade was 12.26%, with a 42.88% recovery."
+      },
+      "evidence_pdf": "data/corpus/fulltext/evidence_readiness_v3/formal_retrieval/metal_leaching_and_recovery__0133_ea61fc79a7.pdf",
+      "evidence_render": null,
+      "evidence_note": "The source reports 9256.41 g/t on PDF page 6; the current Reference contains both a digit-level value discrepancy and a page mismatch."
+    }
+  ]
+}

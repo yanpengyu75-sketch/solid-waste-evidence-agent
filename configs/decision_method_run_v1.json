@@ -1,0 +1,60 @@
+{
+  "protocol_id": "decision_method_run_v1",
+  "designed_at": "2026-07-20",
+  "status": "implementation_pending_code_freeze",
+  "construction_queue": "data/corpus/decision_preservation_v1/decision_item_construction_queue_v1.csv",
+  "question_batch_audit": "results/decision_preservation_v1/decision_question_packet_batch_audit.json",
+  "question_packet_root": "results/decision_preservation_v1/decision_question_packets",
+  "agent_input_manifest": "data/corpus/decision_preservation_v1/decision_agent_input_manifest_v1.csv",
+  "agent_input_freeze_audit": "results/decision_preservation_v1/decision_agent_input_freeze_audit_v1.json",
+  "method_code_freeze_audit": "results/decision_preservation_v1/decision_method_code_freeze_audit_v1.json",
+  "method_output_root": "results/decision_preservation_v1/decision_method_runs_v1",
+  "method_batch_audit": "results/decision_preservation_v1/decision_method_batch_audit_v1.json",
+  "machine_provisional_evaluation": "results/decision_preservation_v1/decision_machine_provisional_evaluation_v1.json",
+  "human_reference_workbook": "outputs/decision_preservation_v1/决策保持验证_单专家盲法Reference工作表_v1.xlsx",
+  "human_reference_frozen": "results/decision_preservation_v1/decision_human_reference_frozen_v1.json",
+  "human_reference_freeze_audit": "results/decision_preservation_v1/decision_human_reference_freeze_audit_v1.json",
+  "human_reference_evaluation": "results/decision_preservation_v1/decision_human_reference_evaluation_v1.json",
+  "validation_readiness_audit": "results/decision_preservation_v1/decision_validation_readiness_v1.json",
+  "methods": [
+    "agent",
+    "direct_llm",
+    "keyword_rule"
+  ],
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 360,
+  "max_retries": 1,
+  "max_source_chars": 50000,
+  "parallel_workers": 4,
+  "max_claims": 5,
+  "eligible_question_status": "completed",
+  "input_manifest_allowed_fields": [
+    "paper_id",
+    "doi",
+    "title",
+    "process_family",
+    "source_path",
+    "source_sha256",
+    "scientific_question",
+    "decision_type",
+    "max_claims",
+    "machine_provisional_reference_not_gold"
+  ],
+  "input_manifest_forbidden_fields": [
+    "reference_choice",
+    "reference_ranking",
+    "reference_optimum_parameters",
+    "provisional_quote",
+    "packet_path",
+    "decision_question_packet_path"
+  ],
+  "existing_method_components_are_frozen": [
+    "src/solid_waste_lci_agent/claim_agent.py",
+    "src/solid_waste_lci_agent/formal_baselines.py"
+  ],
+  "used_for_tuning": false,
+  "machine_provisional_reference_not_gold": true,
+  "formal_accuracy_claim_allowed": false,
+  "claim_boundary": "The run may report coverage, abstention, verified-quote rate, method disagreement and agreement with machine-provisional anchors. It cannot report formal accuracy, true decision correctness, empirical 98% accuracy or method superiority before an independent Reference is frozen."
+}

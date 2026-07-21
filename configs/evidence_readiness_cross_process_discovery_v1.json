@@ -1,0 +1,77 @@
+{
+  "discovery_id": "evidence_readiness_cross_process_discovery_v1",
+  "designed_at": "2026-07-16",
+  "role": "metadata_candidate_pool_not_formal_inclusion",
+  "source": "OpenAlex Works API",
+  "publication_window": {
+    "start": "2020-01-01",
+    "end": "2026-07-16"
+  },
+  "target_per_process_family": 50,
+  "request_per_process_family": 200,
+  "required_work_type": "article",
+  "require_doi": true,
+  "require_journal_source": true,
+  "process_families": [
+    {
+      "process_family": "waste_derived_cementitious_materials",
+      "query": "waste derived cementitious concrete mortar fly ash slag"
+    },
+    {
+      "process_family": "thermochemical_conversion",
+      "query": "solid waste pyrolysis gasification catalytic upcycling product yield"
+    },
+    {
+      "process_family": "metal_leaching_and_recovery",
+      "query": "solid waste metal leaching recovery tailings residue"
+    },
+    {
+      "process_family": "battery_or_e_waste_recovery",
+      "query": "spent battery electronic waste recycling recovery experiment"
+    },
+    {
+      "process_family": "polymer_or_textile_recycling",
+      "query": "plastic textile waste chemical recycling upcycling experiment"
+    },
+    {
+      "process_family": "separation_and_treatment_materials",
+      "query": "waste derived adsorbent membrane separation treatment experiment"
+    }
+  ],
+  "machine_triage_rules": {
+    "exclude_title_terms": [
+      "review",
+      "bibliometric",
+      "perspective",
+      "overview",
+      "state of the art",
+      "state-of-the-art",
+      "systematic review",
+      "meta-analysis",
+      "nature reviews",
+      "prospects of",
+      "recent advancements",
+      "challenges and opportunities",
+      "future and emerging",
+      "current and emerging",
+      "promising journey",
+      "progresses in",
+      "a unified view",
+      "editorial",
+      "corrigendum",
+      "retraction"
+    ],
+    "needs_review_title_terms": [
+      "machine learning",
+      "deep learning",
+      "life cycle assessment",
+      "techno-economic",
+      "forecast",
+      "prediction"
+    ]
+  },
+  "sampling_rule": "Within each process family, retain DOI-bearing journal articles after title triage and select candidates by deterministic round-robin across publication years. Deduplicate globally by DOI, then OpenAlex ID.",
+  "repository_history_rule": "Every selected DOI is compared with versioned configs, prior corpus files and prior results. Known papers remain visible in the metadata pool but must be excluded from any future unseen subset.",
+  "formal_use_prohibited": true,
+  "claim_boundary": "The output is a balanced metadata candidate pool only. Machine title triage is not a full-text inclusion decision, not a Gold label and not evidence of Agent accuracy."
+}

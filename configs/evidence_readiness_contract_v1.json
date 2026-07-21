@@ -1,0 +1,113 @@
+{
+  "contract_id": "solid_waste_quantitative_evidence_readiness_v1",
+  "version": "1.0.0",
+  "designed_at": "2026-07-16",
+  "purpose": "Assess whether a quantitative solid-waste valorization claim contains enough traceable information for reconstruction and decision stress testing without defining a process-specific ontology.",
+  "evaluation_unit": "paper_claim_pair",
+  "in_scope_claims": [
+    "reported_product_or_recovery_yield",
+    "reported_material_or_process_performance",
+    "reported_environmental_or_cost_comparison",
+    "reported_route_ranking_or_optimum"
+  ],
+  "out_of_scope_claims": [
+    "purely_qualitative_mechanistic_claim",
+    "unreported_process_simulation",
+    "full_automatic_lca_from_a_waste_name",
+    "universal_reconstruction_of_every_domain_specific_variable"
+  ],
+  "required_common_fields": [
+    {
+      "field_id": "claim_text",
+      "description": "The quantitative or comparative claim being assessed.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "material_or_waste_stream",
+      "description": "The waste-derived material or feedstock to which the claim applies.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "valorization_route",
+      "description": "The reported treatment or valorization route at the level used by the paper.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "reported_outcome",
+      "description": "The reported numerical outcome, range, curve, ranking or optimum.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "outcome_unit_or_type",
+      "description": "The unit, fraction basis, categorical ranking or curve definition.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "reference_basis",
+      "description": "The denominator, dry or wet basis, functional unit or experimental basis.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "reported_conditions",
+      "description": "The conditions required to interpret the outcome, stored as an evidence-linked list rather than a fixed process schema.",
+      "evidence_required": true
+    },
+    {
+      "field_id": "comparator",
+      "description": "The reference material, route, control or baseline when the claim is comparative.",
+      "evidence_required": true,
+      "conditional": "required_for_comparative_claims"
+    },
+    {
+      "field_id": "uncertainty_or_replication",
+      "description": "Reported uncertainty, replicate count, range or statistical support.",
+      "evidence_required": true,
+      "conditional": "required_for_decision_robustness_not_basic_reconstruction"
+    },
+    {
+      "field_id": "source_evidence",
+      "description": "Page plus table, figure, equation or quote for every accepted claim component.",
+      "evidence_required": true
+    }
+  ],
+  "optional_reconstruction_inputs": [
+    "material_inputs",
+    "energy_inputs",
+    "reagents_and_additives",
+    "transport_or_residence_conditions",
+    "reported_equation_or_model",
+    "system_boundary",
+    "allocation_or_avoided_burden",
+    "supplementary_dataset_or_code"
+  ],
+  "readiness_states": [
+    {
+      "state": "not_quantitatively_assessable",
+      "rule": "No evidence-verified quantitative outcome or comparison is available."
+    },
+    {
+      "state": "reported_but_not_reconstructible",
+      "rule": "A quantitative outcome is reported but its unit, basis, conditions or required model inputs are insufficient."
+    },
+    {
+      "state": "reconstructible",
+      "rule": "The reported outcome can be recalculated, re-fitted or directly reproduced from evidence-linked information."
+    },
+    {
+      "state": "decision_stress_test_ready",
+      "rule": "A reconstructible comparative claim also defines its comparator and enough boundary, uncertainty or input information for pre-registered sensitivity tests."
+    }
+  ],
+  "deterministic_rules": {
+    "llm_may_assign_final_readiness_state": false,
+    "llm_role": "extract_candidate_claim_components_and_evidence",
+    "final_state_assigned_by": "deterministic_gate",
+    "range_values_are_valid_structured_objects": true,
+    "multiple_replicates_are_valid_structured_objects": true,
+    "missing_required_field_action": "abstain_or_lower_readiness_state",
+    "unverified_quote_action": "reject_claim_component",
+    "incompatible_basis_action": "needs_review",
+    "unsupported_scalarization_of_range_or_replicates": "forbidden"
+  },
+  "claim_boundary": "This contract supports cross-process comparison of quantitative evidence sufficiency. It does not assert that one schema contains every process variable or that every paper can be converted into a complete LCA or predictive model."
+}

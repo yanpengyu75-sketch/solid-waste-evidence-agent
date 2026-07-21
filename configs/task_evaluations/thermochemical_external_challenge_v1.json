@@ -1,0 +1,50 @@
+{
+  "evaluation_id": "thermochemical_product_yield_external_challenge_v1",
+  "task_id": "thermochemical_product_yield_v1",
+  "frozen_at": "2026-07-15T16:14:37Z",
+  "selection_stage": "metadata_only_before_fulltext_retrieval",
+  "role": "task_external_evaluation",
+  "used_for_tuning": false,
+  "allows_core_changes_after_run": false,
+  "allows_schema_changes_after_run": false,
+  "eligible_for_task_specific_external_evaluation": true,
+  "eligible_for_open_world_cross_task_claim": false,
+  "claim_scope": "thermochemical_task_transfer_and_reported_result_reproduction_only",
+  "task_spec_path": "configs/task_specs/thermochemical_product_yield_v1.json",
+  "pilot_compiled_task_path": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_development_v1/compiled_task_pilot_llm.json",
+  "development_pilot_config_path": "configs/task_pilots/thermochemical_development_v1.json",
+  "candidate_metadata_path": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_v1/candidate_metadata.csv",
+  "output_dir": "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_external_challenge_v1",
+  "selected_papers": [
+    {
+      "doi": "10.1016/j.wasman.2022.11.040",
+      "retrieval_url": "https://ris.utwente.nl/ws/files/294435880/1_s2.0_S0956053X22005827_main.pdf",
+      "access_classification": "repository_open_pdf_claimed",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.15376/biores.15.2.3737-3755",
+      "retrieval_url": "https://bioresources.cnr.ncsu.edu/wp-content/uploads/2020/04/BioRes_15_2_3737_16877_Dai_LCWT_Pyrol_Coconut_Cloth_Microwave_Product_Yield_Charac_Biochar.pdf",
+      "access_classification": "publisher_open_pdf_claimed",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.3390/recycling11020031",
+      "retrieval_url": "https://www.mdpi.com/2313-4321/11/2/31/pdf",
+      "access_classification": "publisher_open_pdf_claimed",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.3390/en18092341",
+      "retrieval_url": "https://mdpi-res.com/d_attachment/energies/energies-18-02341/article_deploy/energies-18-02341.pdf",
+      "access_classification": "publisher_open_pdf_claimed",
+      "retrieval_status": "not_attempted"
+    },
+    {
+      "doi": "10.1007/s10163-024-01900-2",
+      "retrieval_url": "https://link.springer.com/content/pdf/10.1007/s10163-024-01900-2.pdf",
+      "access_classification": "openalex_open_pdf_claim_http_unverified",
+      "retrieval_status": "not_attempted"
+    }
+  ]
+}

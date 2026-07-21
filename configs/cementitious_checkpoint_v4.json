@@ -1,0 +1,13 @@
+{
+  "run_config_id": "cementitious_checkpoint_v4",
+  "version": "4.0.0",
+  "frozen_at": "2026-07-15",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 600,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "No model, prompt, schema, timeout or source overrides are allowed within this second sequential checkpoint.",
+  "claim_boundary": "This batch processes the unused portion of the previously retrieved metadata pool under the unchanged adapter. It cannot support accuracy, predictive utility or generalization claims before blinded human Gold."
+}

@@ -1,0 +1,64 @@
+{
+  "protocol_id": "decision_preservation_validation_v1",
+  "designed_at": "2026-07-20",
+  "status": "candidate_frame_frozen_before_fulltext_retrieval",
+  "purpose": "Build an independent cross-process benchmark that tests whether evidence-linked extraction preserves an author-reported engineering decision rather than only reproducing isolated numbers.",
+  "source_candidate_manifest": "data/corpus/discovery/evidence_readiness_v3/candidate_manifest.csv",
+  "candidate_manifest": "data/corpus/decision_preservation_v1/candidate_manifest.csv",
+  "exclusion_audit": "results/decision_preservation_v1/exclusion_audit.json",
+  "study_audit": "results/decision_preservation_v1/study_audit.json",
+  "candidate_frame_size": 60,
+  "target_evaluable_decision_items": 34,
+  "selection_seed": "decision-preservation-independent-v1",
+  "family_candidate_quotas": {
+    "battery_or_e_waste_recovery": 10,
+    "metal_leaching_and_recovery": 10,
+    "polymer_or_textile_recycling": 10,
+    "separation_and_treatment_materials": 10,
+    "thermochemical_conversion": 10,
+    "waste_derived_cementitious_materials": 10
+  },
+  "historical_exclusion_manifests": [
+    "data/corpus/development_seed_manifest.csv",
+    "data/corpus/generic_extraction_benchmark_manifest.csv",
+    "data/corpus/formal_generic_evaluation_candidate_manifest.csv",
+    "data/corpus/discovery/cementitious_v1/screening_development_manifest.csv",
+    "data/corpus/discovery/cementitious_v1/screening_validation_manifest.csv",
+    "data/corpus/discovery/cementitious_v1/cementitious_extraction_development_manifest.csv",
+    "data/corpus/discovery/cementitious_v2/cementitious_adaptation_v2_manifest.csv",
+    "data/corpus/discovery/cementitious_v2/cementitious_unseen_v2_manifest.csv",
+    "data/corpus/discovery/cementitious_v3_checkpoint/cementitious_checkpoint_v3_manifest.csv",
+    "data/corpus/discovery/cementitious_v3_checkpoint/cementitious_checkpoint_v4_manifest.csv",
+    "data/corpus/discovery/evidence_readiness_v3/question_packet_development_manifest.csv",
+    "data/corpus/evidence_readiness_v3/formal_verified_manifest.csv",
+    "data/corpus/evidence_readiness_v3/formal_agent_input_manifest.csv",
+    "data/corpus/discovery/evidence_readiness_external_challenge_v1/download_manifest.csv",
+    "data/corpus/discovery/evidence_readiness_external_challenge_v2/download_manifest.csv",
+    "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_development_v1/development_manifest.csv",
+    "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_external_challenge_v1/evaluation_manifest.csv",
+    "data/corpus/discovery/open_world_tasks/thermochemical_product_yield_external_challenge_v2/evaluation_manifest.csv"
+  ],
+  "prospective_decision_types": [
+    "top1_choice",
+    "ranking",
+    "optimum",
+    "curve_extremum",
+    "hotspot"
+  ],
+  "eligible_decision_definition": "The paper must report at least two alternatives or conditions and enough evidence to identify the preferred route, material, condition, extremum or hotspot without importing an external process-specific ontology.",
+  "candidate_selection_is_not_final_inclusion": true,
+  "fulltext_anchor_check_pending": true,
+  "agent_core_freeze_commit": "c0b04557765a825cf0ed24c07b6158514006873b",
+  "post_freeze_rule": "Papers used to modify the common Agent core, decision-item constructor or evaluator must be removed and replaced before tested execution.",
+  "synthetic_results_policy": {
+    "output_root": "results/decision_preservation_v1/simulations",
+    "required_labels": [
+      "synthetic_only",
+      "not_empirical",
+      "not_for_paper_claim"
+    ],
+    "must_not_enter_empirical_metrics": true,
+    "must_not_enter_paper_claim_gate": true
+  },
+  "claim_boundary": "The candidate frame is an independent retrieval and screening queue, not yet a completed validation set. Synthetic scenarios test evaluator arithmetic and figure layouts only; they are never evidence of Agent performance."
+}

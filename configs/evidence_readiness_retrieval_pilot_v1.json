@@ -1,0 +1,20 @@
+{
+  "pilot_id": "evidence_readiness_cross_process_retrieval_pilot_v1",
+  "designed_at": "2026-07-16",
+  "role": "retrieval_pilot_development",
+  "source_manifest": "data/corpus/discovery/evidence_readiness_v3/candidate_manifest.csv",
+  "papers_per_process_family": 3,
+  "selection_rules": [
+    "machine_triage_status must be include_candidate",
+    "repository_history_status must be not_found_in_repository_history",
+    "OpenAlex oa_status must not be closed",
+    "publisher_pdf_url or oa_url must be present",
+    "selection is deterministic and balances publication years within each family"
+  ],
+  "expected_process_families": 6,
+  "expected_papers": 18,
+  "used_for_tuning": true,
+  "eligible_for_formal_evaluation": false,
+  "formal_inclusion_decision_allowed": false,
+  "claim_boundary": "This pilot estimates automated open-fulltext retrieval and parsing yield only. Selected papers become development artifacts and cannot later support unseen or formal generalization claims."
+}

@@ -1,0 +1,109 @@
+{
+  "reference_id": "evidence_readiness_single_expert_reference_v1",
+  "designed_at": "2026-07-16",
+  "agent_input_manifest": "data/corpus/evidence_readiness_v3/formal_agent_input_manifest.csv",
+  "agent_input_freeze_audit": "results/evidence_readiness_v3/formal_agent_input_freeze_audit.json",
+  "packet_json": "data/corpus/evidence_readiness_v3/formal_single_expert_reference_packet.json",
+  "template_csv": "data/corpus/evidence_readiness_v3/formal_single_expert_reference_template.csv",
+  "template_workbook": "outputs/formal_reference_v1/formal_single_expert_reference_template_v1.xlsx",
+  "working_workbook": "outputs/formal_reference_v1/formal_single_expert_reference_working_v1.xlsx",
+  "reference_selection_manifest": "configs/evidence_readiness_reference_subset_v1.json",
+  "reference_sheet": "中文标注",
+  "template_workbook_expected_sha256": "079a4e9291ee967e67f4b6d2ab8720a0d94846b4e71a61df2ed60bfb3f72e165",
+  "header_aliases": {
+    "论文编号": "paper_id",
+    "工艺类别（仅用于导航）": "process_family_navigation_only",
+    "DOI": "doi",
+    "论文题目": "title",
+    "待回答的科学问题": "scientific_question",
+    "PDF文件路径": "pdf_path",
+    "文件校验码": "source_sha256",
+    "标注进度": "annotation_status",
+    "论文是否能明确回答": "reference_answerability",
+    "答案类型": "reference_outcome_kind",
+    "答案数值（JSON列表）": "reference_values_json",
+    "单位或类型": "reference_unit_or_type",
+    "计算基准": "reference_basis",
+    "PDF页码": "reference_page",
+    "章节或位置": "reference_locator",
+    "表格或图片编号": "reference_table_or_figure",
+    "支撑答案的论文原文": "reference_quote",
+    "实验条件是否完整": "reference_conditions_complete",
+    "数据可重建状态": "reference_reconstruction_state",
+    "是否存在比较对象": "reference_comparator_present",
+    "系统边界报告状态": "reference_boundary_status",
+    "备注": "reference_notes",
+    "判断置信度": "annotator_confidence",
+    "本行是否完成": "completed"
+  },
+  "value_aliases": {
+    "annotation_status": {
+      "未开始": "not_started",
+      "进行中": "in_progress",
+      "已完成": "completed"
+    },
+    "reference_answerability": {
+      "有明确答案": "explicit_answer",
+      "不确定": "uncertain",
+      "无法回答": "not_answerable"
+    },
+    "reference_outcome_kind": {
+      "单一数值": "scalar",
+      "数值范围": "range",
+      "重复实验值": "replicate_values",
+      "曲线": "curve",
+      "路线排序": "route_ranking",
+      "最优条件": "optimum_condition",
+      "不适用": "not_applicable",
+      "不确定": "uncertain"
+    },
+    "reference_conditions_complete": {
+      "是": "yes",
+      "否": "no",
+      "不适用": "not_applicable",
+      "不确定": "uncertain"
+    },
+    "reference_reconstruction_state": {
+      "无法定量评估": "not_quantitatively_assessable",
+      "有报告值但无法重建": "reported_but_not_reconstructible",
+      "可以重建": "reconstructible",
+      "可进行决策稳健性测试": "decision_stress_test_ready",
+      "不确定": "uncertain"
+    },
+    "reference_comparator_present": {
+      "是": "yes",
+      "否": "no",
+      "不适用": "not_applicable",
+      "不确定": "uncertain"
+    },
+    "reference_boundary_status": {
+      "已报告": "reported",
+      "未报告": "not_reported",
+      "不适用": "not_applicable",
+      "不确定": "uncertain"
+    },
+    "annotator_confidence": {
+      "高": "high",
+      "中": "medium",
+      "低": "low"
+    },
+    "completed": {
+      "是": "yes",
+      "否": "no"
+    }
+  },
+  "packet_audit": "results/evidence_readiness_v3/formal_single_expert_reference_packet_audit.json",
+  "reference_scope": "One frozen scientific question per paper. The expert records the reported outcome and whether the surrounding evidence is sufficient for independent reconstruction; no full process-specific schema is required.",
+  "annotator_design": "single_expert_blinded_reference",
+  "primary_numeric_relative_tolerance": 0.01,
+  "numeric_sensitivity_relative_tolerance": 0.05,
+  "baseline_acceptance_mapping": {
+    "answered": "reconstructible",
+    "needs_review": "not_quantitatively_assessable",
+    "abstained": "not_quantitatively_assessable"
+  },
+  "machine_outputs_hidden": true,
+  "provisional_anchors_hidden": true,
+  "formal_accuracy_claim_allowed_before_completed_reference": false,
+  "localization_scope": "UI/input localization only. The frozen English packet remains the canonical source for paper identifiers, scientific questions and metric computation."
+}

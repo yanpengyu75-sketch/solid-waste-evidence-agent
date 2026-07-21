@@ -1,0 +1,13 @@
+{
+  "run_config_id": "cementitious_development_run_v1",
+  "version": "1.0.2",
+  "frozen_at": "2026-07-14",
+  "model": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "model_timeout_seconds": 240,
+  "max_source_chars": 45000,
+  "max_retries": 0,
+  "temperature_policy": "structured output through authenticated Codex CLI",
+  "override_policy": "Overrides are allowed because this is an adapter-development batch, but every override is recorded.",
+  "claim_boundary": "Development outputs may improve only the cementitious adapter and cannot support formal generic-transfer claims."
+}

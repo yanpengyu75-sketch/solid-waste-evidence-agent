@@ -1,0 +1,21 @@
+{
+  "title": "An auditable language-model benchmark for computational reuse in solid-waste valorization",
+  "description": "Evidence-constrained source code, frozen benchmark artifacts, manuscript source data and supplementary materials for quantitative evidence triage across heterogeneous solid-waste valorization studies.",
+  "creators": [
+    {
+      "name": "Yan, Pengyu",
+      "affiliation": "Heilongjiang University of Science and Technology"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "0.5.0",
+  "keywords": [
+    "solid-waste valorization",
+    "scientific information extraction",
+    "life-cycle inventory",
+    "large language model",
+    "reproducible research"
+  ]
+}

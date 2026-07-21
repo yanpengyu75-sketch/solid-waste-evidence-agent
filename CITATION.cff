@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its accompanying benchmark, please cite this release."
+title: "An auditable language-model benchmark for computational reuse in solid-waste valorization"
+type: software
+authors:
+  - family-names: "Yan"
+    given-names: "Pengyu"
+    affiliation: "Heilongjiang University of Science and Technology"
+    email: "yanpengyu75@gmail.com"
+version: 0.5.0
+date-released: 2026-07-21
+license: MIT
+repository-code: "https://github.com/yanpengyu75-sketch/solid-waste-evidence-agent"
+url: "https://github.com/yanpengyu75-sketch/solid-waste-evidence-agent"
+abstract: >-
+  Evidence-constrained software and frozen benchmark artifacts for extracting
+  quantitative claims from heterogeneous solid-waste valorization papers,
+  verifying source quotations, and applying deterministic reconstruction and
+  decision-readiness gates.
+keywords:
+  - solid-waste valorization
+  - scientific information extraction
+  - life-cycle inventory
+  - large language model
+  - reproducible research

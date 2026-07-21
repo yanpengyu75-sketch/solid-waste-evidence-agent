@@ -1,0 +1,25 @@
+{
+  "protocol_id": "decision_preservation_fulltext_v1",
+  "designed_at": "2026-07-20",
+  "status": "retrieval_completed_pending_decision_anchor_check",
+  "target_evaluable_decision_items": 34,
+  "retrieval_waves": [
+    {
+      "wave_id": "wave1",
+      "queue": "data/corpus/decision_preservation_v1/candidate_manifest.csv",
+      "retrieval_manifest": "data/corpus/decision_preservation_v1/retrieval_manifest.csv",
+      "retrieval_audit": "results/decision_preservation_v1/retrieval_audit.json"
+    },
+    {
+      "wave_id": "reserve_v1",
+      "queue": "data/corpus/decision_preservation_v1/retrieval_reserve_v1.csv",
+      "retrieval_manifest": "data/corpus/decision_preservation_v1/retrieval_reserve_manifest_v1.csv",
+      "retrieval_audit": "results/decision_preservation_v1/retrieval_reserve_audit_v1.json"
+    }
+  ],
+  "verified_manifest": "data/corpus/decision_preservation_v1/verified_fulltext_manifest_v1.csv",
+  "verification_audit": "results/decision_preservation_v1/fulltext_verification_audit_v1.json",
+  "used_for_tuning": false,
+  "eligible_for_agent_input_before_anchor_check": false,
+  "claim_boundary": "Byte-verified and parsed full text is only the input frame for the prospective decision-anchor check. It is not final inclusion, a Reference, or an Agent performance result."
+}

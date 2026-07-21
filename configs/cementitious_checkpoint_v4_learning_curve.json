@@ -1,0 +1,23 @@
+{
+  "study_id": "cementitious_checkpoint_v4_learning_curve",
+  "version": "4.0.0",
+  "status": "sequential_checkpoint_pre_registered_before_model_fitting",
+  "input_method": "full_agent",
+  "target": "compressive_strength_28d_mpa",
+  "grouping_unit": "paper_id",
+  "test_fraction": 0.2,
+  "repeats": 20,
+  "algorithms": [
+    "dummy_median",
+    "ridge",
+    "random_forest",
+    "extra_trees"
+  ],
+  "minimum_curve_requirements": {
+    "model_ready_papers": 50,
+    "curve_points": 6
+  },
+  "tail_stability_tolerance_mpa": [0.5, 1.0, 2.0],
+  "sample_size_targets_model_ready_papers": [60, 80, 100, 120],
+  "claim_boundary": "The second sequential learning curve uses paper-grouped repeated splits on frozen machine-extracted candidate rows. It tests whether additional independent papers reveal stable signal; it remains exploratory until Gold correction and a separately frozen test."
+}

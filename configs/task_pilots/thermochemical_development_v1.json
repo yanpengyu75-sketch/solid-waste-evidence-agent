@@ -1,0 +1,31 @@
+{
+  "pilot_id": "thermochemical_product_yield_development_v1",
+  "task_spec": "configs/task_specs/thermochemical_product_yield_v1.json",
+  "role": "task_schema_development",
+  "used_for_tuning": true,
+  "eligible_for_formal_evaluation": false,
+  "selection_note": "Open-access development papers selected before task-conditioned extraction runs. They may be used to improve the task compiler and therefore can never be described as unseen evaluation.",
+  "papers": [
+    {
+      "paper_id": "10.3390_pr8030281",
+      "doi": "10.3390/pr8030281",
+      "title": "RF-ICP Thermal Plasma for Thermoplastic Waste Pyrolysis Process with High Conversion Yield and Tar Elimination",
+      "journal": "Processes",
+      "source_url": "https://mdpi-res.com/d_attachment/processes/processes-08-00281/article_deploy/processes-08-00281-v2.pdf"
+    },
+    {
+      "paper_id": "10.3390_pr11010071",
+      "doi": "10.3390/pr11010071",
+      "title": "Conversion of Plastic Waste to Carbon-Based Compounds and Application in a Blast Furnace",
+      "journal": "Processes",
+      "source_url": "https://mdpi-res.com/d_attachment/processes/processes-11-00071/article_deploy/processes-11-00071.pdf"
+    },
+    {
+      "paper_id": "10.3390_en19051322",
+      "doi": "10.3390/en19051322",
+      "title": "Experimental Study of Waste Plastic Pyrolysis Products and Kinetics",
+      "journal": "Energies",
+      "source_url": "https://mdpi-res.com/d_attachment/energies/energies-19-01322/article_deploy/energies-19-01322.pdf"
+    }
+  ]
+}

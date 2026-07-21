@@ -1,0 +1,24 @@
+{
+  "task_id": "metal_recovery_yield_v1",
+  "version": "1.0.0",
+  "title": "Metal recovery yield from waste leaching studies",
+  "question": "Which reported material and process variables support paper-grouped prediction of metal recovery yield from industrial solid wastes?",
+  "target": {
+    "name": "metal recovery yield",
+    "unit": "fraction",
+    "output_type": "continuous",
+    "direction": "higher_is_better"
+  },
+  "model_type": "tabular_prediction",
+  "functional_unit": null,
+  "domain_terms": [
+    "leaching",
+    "hydrometallurgy",
+    "metal recovery"
+  ],
+  "constraints": [
+    "all target values require page, table, figure or supplement evidence",
+    "all records from one paper remain in one split"
+  ],
+  "source_policy": "paper_pdf_plus_supplement"
+}
